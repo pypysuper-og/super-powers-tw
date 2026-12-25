@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>0.7.0</Version>
+    <Product>Super Powers</Product>
+    <AssemblyName>SuperPowers</AssemblyName>
+    <RootNamespace>SuperPyTerminal</RootNamespace>
+    <ApplicationIcon>SuperPowers.ico</ApplicationIcon>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../terminal/web/mark.svg" LogicalName="mark.svg" />
+    <EmbeddedResource Include="../terminal/web/wordmark.svg" LogicalName="wordmark.svg" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="[1.0.4402.50]" />
+  </ItemGroup>
+  <!-- This WinForms host has no WPF surface. The package adds both by default. -->
+  <Target Name="OnlyWinForms" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

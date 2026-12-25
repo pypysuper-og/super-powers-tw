@@ -1,0 +1,104 @@
+.flashPolicy {
+  font-size: 13px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--base);
+  border-radius: var(--corners);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.globalHeader,
+.modeSwitch {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+}
+#globalState {
+  font-size: 12px;
+  color: var(--accent);
+}
+#globalState.directText, #allReview .reviewScope {
+  color: var(--gold);
+}
+.modeSwitch { margin: 10px 0; }
+.modeSwitch button {
+  background: var(--field);
+  color: var(--soft);
+  border-radius: var(--corners);
+  flex: 1;
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  min-height: 34px;
+  white-space: nowrap;
+  padding: 4px 6px;
+}
+#allConfirm[aria-pressed='true'] {
+  box-shadow: inset 0 -2px var(--accent);
+  background: var(--sel);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#allDirect[aria-pressed='true'] {
+  box-shadow: inset 0 -2px var(--gold);
+  background: var(--warning);
+  color: var(--gold);
+  border-color: var(--amber-line);
+}
+.modeHint, #allReview p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+#allReview {
+  width: min(400px, calc(100vw - 24px));
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--corners);
+  color: var(--ink);
+  background: var(--panel);
+  max-height: calc(100dvh - 24px);
+}
+#allReview::backdrop { background: var(--scrim); }
+#allReview .reviewScope {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.reviewScope svg { width: 16px; height: 16px; }
+#allReview h2 { margin: 10px 0 5px; font-size: 18px; line-height: 1.45; }
+#allReview p { margin: 0; font-size: 13px; }
+#allReview .affected {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 6px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  background: var(--base);
+  font-size: 14px;
+}
+#allReview .affected b { color: var(--soft); }
+#allReview .modeSwitch { margin: 18px 0 0; }
+#allReview button { min-height: 38px; }
+#allReview #applyAll {
+  flex: 1.6;
+  background: var(--gold);
+  color: var(--on-accent);
+  border: none;
+  font-weight: 700;
+}
+#applyAll:hover { filter: brightness(1.08); }
+#globalMessage:not(:empty) {
+  color: var(--accent);
+  padding-top: 6px;
+  font-size: 12px;
+}
+#launchFlash[inert] { opacity: 0.45; }
+@media(max-width:380px) {
+  #allReview { padding: 16px; }
+  #allReview h2 { font-size: 16px; }
+  .modeSwitch button { font-size: 12px; }
+}

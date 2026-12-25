@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11161e" />
+    <title>Super Powers · feat. SuperPy</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/library.css" />
+    <link rel="stylesheet" href="/tools.css" />
+    <link rel="stylesheet" href="/review.css" />
+    <link rel="stylesheet" href="/confirmation.css" />
+    <link rel="stylesheet" href="/transfer.css" />
+    <link rel="stylesheet" href="/notifications.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <button
+        class="mobile only-icon"
+        id="openList"
+        title="自選股"
+        aria-label="自選股"
+        data-icon="list"
+      ></button>
+      <div class="brand" aria-label="Super Powers feat. SuperPy" title="Super Powers · Trade like a boss">
+        <i class="brandMark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <g class="brandDetail" transform="translate(24 24) skewX(-14) scale(.2) translate(-18 -27)" fill="none" stroke="#090f18" stroke-width="2.55" opacity=".13" pointer-events="none">
+              <path d="M18 49V3L30 11L18 19 M6 37L30 21V42 M15 15L6 21L30 37 M6 21V42"/>
+              <path d="M6 42L12 48L18 42L24 48L30 42"/>
+            </g>
+          </svg>
+        </i>
+        <div class="brandType"><strong>Super Powers</strong><small>feat. SuperPy</small></div>
+      </div>
+      <nav id="views" aria-label="工作區">
+        <button data-view="desk" class="on"><i data-icon="window"></i>交易台</button>
+        <button data-view="studio"><i data-icon="grid"></i>工作區</button>
+        <button data-view="radar"><i data-icon="radar"></i>訂閱股排行</button>
+        <button data-view="cards"><i data-icon="stack"></i>Steamer<span id="cardCount" title="監控中"></span><span id="noticeBadge" hidden></span></button>
+      </nav>
+      <div class="tools">
+        <button
+          id="command"
+          title="快速指令盤 (Ctrl+P)"
+          aria-keyshortcuts="Control+P"
+          aria-label="快速指令盤"
+        >
+          <i data-icon="command"></i><span>Ctrl P</span>
+        </button>
+        <button id="scenes" hidden title="儲存或還原整組視窗" aria-label="看盤情境">
+          <i data-icon="scenes"></i><span>情境</span>
+        </button>
+        <button id="newWindow" hidden title="新增共用引擎視窗 (Ctrl+N)" aria-label="新增共用引擎視窗">
+          <i data-icon="popout"></i><span>新視窗</span>
+        </button>
+        <button id="agent" title="連接此視窗的 MCP · 面板、版面、監控與回放" aria-label="AI · 連接此視窗的 MCP、面板、版面、監控與回放">
+          AI<span class="mcpLabel">MCP</span><span id="proposalDot" hidden>1</span>
+        </button>
+        <button id="source" title="行情來源與連線狀態">
+          <span class="dot"></span><span id="sourceName">連線中</span>
+        </button>
+        <div id="playback" hidden>
+          <button
+            class="only-icon"
+            title="暫停行情"
+            aria-label="暫停行情"
+            id="pause"
+            data-icon="pause"
+          ></button>
+          <select aria-label="行情速度" id="speed">
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="16">16×</option>
+          </select>
+        </div>
+        <span id="clock" class="num" title="目前商品的最新成交時間">--:--:--</span>
+        <button
+          class="only-icon"
+          id="openSearch"
+          data-icon="search"
+          title="搜尋商品（直接輸入代號或按 Ctrl+K）"
+          aria-label="搜尋商品"
+        ></button>
+        <button class="only-icon" id="themeToggle" aria-label="切換主題"></button>
+        <button
+          class="only-icon"
+          id="settings"
+          data-icon="sliders"
+          title="工作台設定"
+          aria-label="工作台設定"
+        ></button>
+      </div>
+    </header>
+    <div id="executionBar" hidden>
+      <strong>券商實單</strong><span id="accountName"></span>
+      <span id="brokerState" role="status"></span>
+      <button id="refreshAccount" title="重讀 SDK 已收的委託與成交回報，並查詢庫存。無法保證補回缺漏">重讀回報並更新庫存</button>
+    </div>
+    <div id="watchMenu" hidden role="dialog" aria-label="自選股群組"></div>
+    <div id="banner" role="status" hidden></div>
+    <main id="workspace">
+      <aside id="watch" class="panel">
+        <div class="panelHead">
+          <h2><button type="button" data-watch-switch aria-haspopup="dialog" aria-expanded="false" aria-controls="watchMenu"><b>自選股</b><i data-icon="down"></i></button><span id="watchCount"></span></h2>
+          <div class="row">
+            <button
+              class="only-icon"
+              id="watchTrend"
+              data-icon="chart"
+              title="顯示或隱藏最近 60 根分線"
+              aria-label="自選股迷你走勢"
+            ></button>
+            <button
+              class="only-icon"
+              id="editWatch"
+              data-icon="edit"
+              title="管理自選股"
+              aria-label="管理自選股"
+            ></button>
+            <button
+              class="only-icon"
+              data-icon="plus"
+              id="addWatch"
+              aria-label="新增自選股"
+              title="新增自選股（搜尋代號或名稱）"
+            ></button>
+            <button class="only-icon mobile" id="closeList" data-icon="x" aria-label="關閉自選股"></button>
+          </div>
+        </div>
+        <div class="watchLabels">
+          <button data-sort="symbol">商品<span class="sparkLabel">近 60 根分線</span></button><button data-sort="price">成交價</button
+          ><button data-sort="pct">漲跌幅</button>
+        </div>
+        <div class="scroll" id="watchRows"></div>
+        <div class="balance" id="breadth"></div>
+      </aside>
+      <div
+        class="split vertical"
+        id="leftSplit"
+        role="separator"
+        tabindex="0"
+        aria-label="自選股寬度"
+        aria-orientation="vertical"
+      ></div>
+      <div class="mainColumn">
+        <section class="panel quote" id="quote">
+          <div class="quoteTop">
+            <button
+              class="only-icon"
+              id="star"
+              aria-label="切換自選"
+              title="切換自選"
+              data-icon="star"
+            ></button>
+            <button id="symbolPicker" title="切換股票">
+              <b id="stockName">選擇股票</b><span class="num" id="stockCode"></span><i data-icon="down"></i>
+            </button>
+            <strong class="num" id="lastPrice">—</strong>
+            <div id="change" class="num"></div>
+            <div id="marketHint"></div>
+            <div id="rangeMeter" hidden>
+              <span>日內位置</span><b id="rangePosition" class="num"></b>
+              <i aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="quoteStats">
+            <span>開盤 <b id="opening">—</b></span
+            ><span>最高 <b id="high">—</b></span
+            ><span>最低 <b id="low">—</b></span> <span>參考價 <b id="reference">—</b></span
+            ><span>當日總量 <b id="volume">—</b></span>
+          </div>
+        </section>
+        <div id="desk" class="desk">
+          <section id="plot" class="panel">
+            <div class="plotTools">
+              <div class="row" id="intervals">
+                <button data-min="0">分時</button><button data-min="1" class="on">1分</button>
+                <button data-min="5">5分</button><button data-min="15">15分</button>
+                <button data-min="30">30分</button><button data-min="60">60分</button>
+              </div>
+              <div class="row" id="draw">
+                <button id="averages" class="on" title="顯示或隱藏簡單均線，預設 5 與 20 期" aria-pressed="true">MA</button>
+                <button id="indicators" title="新增或調整指標，也可在 K 線圖按右鍵" aria-pressed="false">指標</button>
+                <button
+                  id="line"
+                  title="點圖表畫水平線，再按此鈕清除"
+                  aria-label="水平線"
+                  data-icon="line"
+                ></button>
+                <button id="pick" title="從圖表點價帶入委託"><i data-icon="cross"></i>點價</button>
+                <button id="resetChart" data-icon="reset" aria-label="重設縮放" title="重設縮放"></button>
+                <button id="expand" data-icon="expand" aria-label="放大圖表" title="放大圖表"></button>
+              </div>
+            </div>
+            <div id="chartInfo" class="dataScope">
+              <select id="chartDate" aria-label="K 線交易日" hidden></select>
+              <span id="chartScope"></span>
+              <button id="backfillTrades" hidden>回補明細</button>
+            </div>
+            <div id="chartWrap">
+              <canvas
+                id="chart"
+                tabindex="0"
+                aria-label="分 K 價量圖，滑鼠滾輪縮放、左右拖曳平移。方向鍵瀏覽行情，Enter 帶入價格。"
+              ></canvas>
+              <div id="legend" class="num"></div>
+              <div id="chartMessage"></div>
+              <div id="openLevels" aria-label="圖表上的待成交委託"></div>
+            </div>
+          </section>
+          <div
+            id="bottomSplit"
+            role="separator"
+            tabindex="0"
+            aria-label="明細區高度"
+            aria-orientation="horizontal"
+            class="split horizontal"
+          ></div>
+          <section id="history" class="panel">
+            <div class="historyHead">
+              <nav id="tabs" aria-label="交易明細">
+                <button data-tab="tape" class="on">成交明細</button>
+                <button data-tab="orders">委託 <em id="orderCount">0</em></button>
+                <button data-tab="fills">成交 <em id="fillCount">0</em></button>
+                <button data-tab="positions">庫存 <em id="posCount">0</em></button>
+                <button data-tab="signals">訊號 <em id="signalCount">0</em></button>
+              </nav>
+              <div class="row">
+                <button id="cancelAll" hidden>全部刪單</button>
+                <button id="profitOpen" hidden>今日已實現</button>
+                <button id="flowHelp" aria-label="滾動內外盤比算法">算法</button>
+                <button
+                  id="export"
+                  class="only-icon"
+                  data-icon="download"
+                  aria-label="匯出 CSV"
+                  title="匯出目前明細 CSV"
+                ></button>
+              </div>
+            </div>
+            <div class="scroll" id="historyRows"></div>
+            <div class="account" id="account"></div>
+          </section>
+        </div>
+        <section id="radar" class="panel alternate" hidden>
+          <div class="panelHead">
+            <h2>訂閱股排行</h2>
+            <select id="sector" aria-label="產業">
+              <option value="">全部產業</option>
+            </select>
+          </div>
+          <div id="rankFilters" class="row pills">
+            <button class="on" data-rank="up">漲幅</button><button data-rank="down">跌幅</button
+            ><button data-rank="qty">成交量</button><button data-rank="range">振幅</button>
+          </div>
+          <div class="muted" id="scope"></div>
+          <div id="rankRows" class="scroll"></div>
+        </section>
+        <section id="cards" class="panel alternate scroll" hidden>
+          <div class="panelHead">
+            <h2><i data-icon="stack"></i> Steamer 訊號提醒</h2>
+            <button id="timeMachine"><i data-icon="replay"></i>盤中時光機</button>
+            <span id="plugState"></span>
+          </div>
+          <div class="cardBody">
+            <section class="cardSetup" aria-label="設定訊號">
+            <h3>設定條件 <span class="signalOnly">僅通知</span></h3>
+            <p id="plugNote"></p>
+            <form id="cardForm">
+              <label
+                >條件卡<select id="kind">
+                  <option value="TW-C01">C01　到價</option>
+                  <option value="TW-C02">C02　累計成交量</option>
+                  <option value="TW-C03">C03　漲跌幅</option>
+                  <option value="TW-C06">C06　高點回落金額</option>
+                  <option value="TW-C07">C07　高點回落比例</option>
+                  <option value="TW-C23">C23　到價重複提醒</option>
+                </select></label
+              >
+              <label id="dirLabel"
+                >方向<select id="dir">
+                  <option value="gte">大於等於</option>
+                  <option value="lte">小於等於</option>
+                </select></label
+              >
+              <label hidden id="activationLabel"
+                >啟動價（元）<input id="activation" type="number" step="0.0001"
+              /></label>
+              <label
+                ><span id="unit">門檻（元）</span><input id="threshold" type="number" step="0.01" required
+              /></label>
+              <label hidden id="cooldownLabel">提醒間隔（秒）<input id="cooldown" type="number" min="1" max="86400" step="1" value="60" disabled /></label>
+              <button type="submit" class="primary" id="arm">儲存並啟用</button>
+            </form>
+            <label class="recordOption" id="recordOption">
+              <input type="checkbox" id="recordSignal" />另行錄製觸發前後的行情、五檔與條件
+            </label>
+            <label class="recordOption" id="shareOption">
+              <input type="checkbox" id="shareSignal" disabled />允許本機 MCP 讀取這張卡的錄製片段
+            </label>
+            <p id="cardExplain"></p>
+            <div class="subhead">
+              <h3>監控清單</h3>
+              <span id="cardQueue"></span>
+            </div>
+            <div id="rules"></div>
+            </section>
+            <section id="inbox" aria-label="訊號通知匣">
+              <header><h3><i data-icon="bell"></i>訊號通知匣</h3>
+                <span class="signalSource" id="noticeSource"></span>
+                <button id="refreshNotices" title="重新整理通知" aria-label="重新整理通知" class="only-icon" data-icon="refresh"></button>
+              </header>
+              <nav id="folders" aria-label="通知資料夾">
+                <button data-folder="inbox" aria-pressed="true">收件匣 <b></b></button>
+                <button data-folder="unread" aria-pressed="false">未讀 <b></b></button>
+                <button data-folder="archive" aria-pressed="false">已封存 <b></b></button>
+                <button data-folder="saved" aria-pressed="false">已存規則 <b></b></button>
+              </nav>
+              <p id="noticeError" role="alert" hidden></p>
+              <div id="noticeDetail" tabindex="-1" hidden></div>
+              <div id="traces" aria-label="訊號清單"></div>
+              <div id="noticePager" hidden>
+                <button id="prevNotices">上一頁</button><span id="noticePage"></span><button id="nextNotices">下一頁</button>
+              </div>
+              <p id="noticeNote"></p>
+            </section>
+          </div>
+        </section>
+      </div>
+      <div
+        class="split vertical"
+        id="rightSplit"
+        role="separator"
+        tabindex="0"
+        aria-label="委託區寬度"
+        aria-orientation="vertical"
+      ></div>
+      <aside id="right" class="scroll">
+        <section class="panel book">
+          <div class="panelHead">
+            <nav id="bookTabs" aria-label="報價切換">
+              <button class="on" data-mode="depth">五檔報價</button
+              ><button data-mode="ladder">價格梯</button>
+            </nav>
+            <span id="bookTime" class="num"></span>
+          </div>
+          <div id="bookRows"></div>
+          <div id="pressure"></div>
+        </section>
+        <section class="panel ticket">
+          <div class="panelHead">
+            <h2><span id="ticketTitle">下單</span> <span class="num" id="ticketSymbol"></span></h2>
+            <button id="flashOpen" title="開啟閃電下單小窗"><i data-icon="bolt"></i>閃電下單</button>
+            <button id="lock" title="鎖定新單與改價"><i data-icon="unlock"></i>未鎖定</button>
+          </div>
+          <div id="viewOnly" hidden><strong id="viewOnlyTitle"></strong><p id="viewOnlyText"></p></div>
+          <form id="ticket">
+            <div class="segment" id="side">
+              <select id="condition" aria-label="交易類別"></select>
+              <button type="button" class="on" data-side="buy">買進</button
+              ><button type="button" data-side="sell">賣出</button>
+            </div>
+            <div class="field">
+              <span>方式</span>
+              <div class="segment" id="orderType">
+                <button type="button" data-type="limit" class="on">限價</button
+                ><button type="button" data-type="market">市價</button
+                ><button type="button" data-type="stop">觸價</button>
+              </div>
+            </div>
+            <div class="field" id="triggerBox" hidden>
+              <label for="trigger">觸發價</label>
+              <div class="row">
+                <select id="triggerDir" aria-label="觸發條件">
+                  <option value="gte">≥</option>
+                  <option value="lte">≤</option></select
+                ><input type="number" step=".01" id="trigger" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="price">價格</label>
+              <div class="step">
+                <button type="button" data-step="-1" data-icon="minus" aria-label="減一檔"></button
+                ><input id="price" type="number" step=".01" min=".01" required /><button
+                  type="button"
+                  data-step="1"
+                  data-icon="plus"
+                  aria-label="加一檔"
+                ></button>
+              </div>
+            </div>
+            <div class="field quick">
+              <label>帶入</label>
+              <div class="row" id="quick">
+                <button type="button" data-link="bid">買一</button
+                ><button type="button" data-link="price">成交價</button
+                ><button type="button" data-link="ask">賣一</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qty">張數</label>
+              <div class="step">
+                <button type="button" data-qty="-1" data-icon="minus" aria-label="減一張"></button
+                ><input id="qty" type="number" required min="1" step="1" value="1" /><button
+                  type="button"
+                  data-qty="1"
+                  data-icon="plus"
+                  aria-label="加一張"
+                ></button>
+              </div>
+            </div>
+            <div class="field">
+              <span>效期</span>
+              <div class="segment" id="tif">
+                <button type="button" class="on" data-tif="ROD">ROD</button
+                ><button type="button" data-tif="IOC">IOC</button
+                ><button type="button" data-tif="FOK">FOK</button>
+              </div>
+            </div>
+            <div class="summary">
+              <div><span id="amountLabel">預估金額</span><b id="amount" class="num">—</b></div>
+            <div><span id="fundLabel">模擬本金限制</span><b id="funds" class="num">—</b></div>
+            </div>
+            <button type="button" id="ruleSummary" hidden></button>
+            <button class="submit" id="submit" type="submit" disabled>預覽買進</button>
+            <div id="orderNote">等待帳務資料</div>
+          </form>
+        </section>
+      </aside>
+    </main>
+    <section id="studio" hidden aria-label="自訂工作區">
+      <header class="studioBar">
+        <button id="focusStock" title="搜尋並切換連動股票"></button>
+        <button id="studioWatch" title="管理自選股" aria-label="管理工作區自選股">
+          <i data-icon="star"></i>自選
+        </button>
+        <button type="button" data-watch-switch aria-haspopup="dialog" aria-expanded="false" aria-controls="watchMenu"><b>自選股</b><i data-icon="down"></i></button>
+        <div id="groupBar" role="group" aria-label="選股連動目標"></div>
+        <span id="studioScope"></span>
+        <div class="grow"></div>
+        <button id="chooseTemplate">
+          <i data-icon="grid"></i><span id="templateName">範本</span><i data-icon="down"></i>
+        </button>
+        <button id="editPanels"><i data-icon="edit"></i>編排</button>
+        <button id="undoWorkspace" title="復原上次變更" aria-label="復原上次變更">
+          <i data-icon="reset"></i>
+        </button>
+        <button id="addPanel" title="面板庫與我的面板"><i data-icon="plus"></i>面板庫</button>
+      </header>
+      <div id="board" aria-label="面板版面"></div>
+    </section>
+    <footer>
+      <button id="monitor"><span class="dot"></span><span id="status">準備中</span></button>
+      <button id="marketClock" hidden aria-label="工作台校時狀態"></button>
+      <span id="rate"></span><span id="lag"></span><span id="queue"></span>
+      <div class="grow"></div>
+      <button id="keys"><i data-icon="keyboard"></i>快捷鍵</button>
+      <span id="sourceDay"></span><span id="executionName"></span>
+    </footer>
+    <dialog id="modal">
+      <div class="modalTitle">
+        <h2 id="modalTitle"></h2>
+        <button data-icon="x" class="only-icon" id="closeModal" aria-label="關閉"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <aside id="signalPopup" aria-label="新訊號" hidden>
+      <button id="openSignal"><i data-icon="bell"></i><span role="status" aria-live="polite"></span></button>
+      <button class="only-icon" id="dismissSignal" title="關閉提示" aria-label="關閉提示" data-icon="x"></button>
+    </aside>
+  </body>
+</html>

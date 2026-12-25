@@ -1,0 +1,19 @@
+{
+  "python": "3.13.5",
+  "uv": {
+    "version": "0.9.25",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.9.25/uv-x86_64-pc-windows-msvc.zip",
+    "sha256": "d63f8e59cf76bcce9cb8a3eac6c1a89adce0f89a29bacca978c9bf842f419277",
+    "executable_sha256": "df3b539596db521d31021d2586737db0719c5e649f0c1345923b8f2fc86b297f"
+  },
+  "dotnet": {
+    "version": "8.0.428",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-win-x64.zip",
+    "sha512": "cce1dc5cfb2c5b73ddd9d3658f6009deb85be3a58dbec44a6dfe3910bb32b044ad2fc6bb28c77aded70c73270a204d207fe790dcb82ffca6c7b42c1335b51c21"
+  },
+  "webview": {
+    "version": "157.0.4341.60",
+    "url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/9d6605ff-c172-41a1-8116-e1bb02b93a01/Microsoft.WebView2.FixedVersionRuntime.157.0.4341.60.x64.cab",
+    "sha256": "1bad3df802a4c21f6b271cf3cd640912056291e3915b86fa7577a18899f761b9"
+  }
+}

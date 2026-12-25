@@ -1,0 +1,79 @@
+.move h3:first-child { margin-top: 0 !important; }
+.moveGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.move .moveItem {
+  width: 100%;
+  background: var(--base);
+  border: 1px solid var(--edge);
+  padding: 14px;
+  display: grid;
+  gap: 5px;
+  height: auto;
+  white-space: normal;
+  text-align: left;
+  justify-content: stretch;
+  line-height: 1.5;
+}
+#savedList .moveItem + .moveItem { margin-top: 7px; }
+.move .moveItem b { color: var(--accent); font-size: 15px; }
+.move .moveItem:hover:enabled { background: var(--sel); border-color: var(--brand); }
+.moveItem span, .move small {
+  color: var(--soft);
+  font-size: 12px;
+  display: block;
+  line-height: 1.6;
+}
+#body .moveNotice {
+  color: var(--soft);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--base);
+  padding: 7px 12px;
+}
+#body .move .gold, #moveError { color: var(--gold); }
+#moveError:not(:empty) { padding: 10px; background: var(--warning); line-height: 1.6; }
+.movePassword { display: grid; min-width: 0; gap: 5px; margin: 12px 0; }
+.moveGrid .movePassword { margin: 0; }
+.movePassword input { height: 38px; width: 100%; min-width: 0; padding: 7px; }
+.movePassword select { min-width: 0; width: 100%; }
+.moveCheck {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  cursor: pointer;
+  line-height: 1.65;
+}
+.moveCheck input { flex: none; width: 16px; height: 16px; margin-top: 4px; accent-color: var(--brand); }
+.moveActions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 14px; }
+#moveStatus { color: var(--muted); font-size: 12px; }
+.moveCounts > div {
+  display: grid;
+  grid-template-columns: 90px 76px 1fr;
+  border-top: 1px solid var(--hair);
+  align-items: baseline;
+  padding: 6px 0;
+}
+.move details { margin-top: 10px; }
+.move summary { color: var(--accent); cursor: pointer; line-height: 1.8; }
+.moveTabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 14px 0; }
+.moveTabs button { padding: 6px 3px; background: var(--field); }
+.moveTabs [aria-pressed=true] { color: var(--accent); background: var(--sel); border-bottom: 2px solid currentColor; }
+.moveTable { max-height: 36dvh; overflow: auto; margin: 6px 0 12px; }
+.moveTable table { width: 100%; }
+.moveTable :is(td, th) { padding: 5px 8px; text-align: right; white-space: nowrap; }
+.moveTable :is(td, th):first-child { text-align: left; }
+.moveTable th { position: sticky; top: 0; background: var(--field); }
+#pastQuote .tradeFlow { display: block; height: auto; }
+#pastQuote .tradeFlow > div { flex-wrap: wrap; }
+@media (max-width: 500px) {
+  .moveGrid { gap: 6px; }
+  .move .moveItem { padding: 8px 10px; }
+  .moveCounts > div { grid-template-columns: 72px 56px 1fr; }
+  .moveTabs { grid-template-columns: repeat(2, 1fr); }
+  .moveActions { flex-wrap: wrap; }
+}

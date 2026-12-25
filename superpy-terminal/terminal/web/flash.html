@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11161e" />
+    <title>Super Powers · 閃電下單</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/flash.css" />
+    <link rel="stylesheet" href="/confirmation.css" />
+    <script type="module" src="/flash.js"></script>
+  </head>
+  <body>
+    <main id="flash">
+      <header>
+        <button id="themeToggle" title="切換主題" aria-label="切換主題"></button>
+        <select id="stock" aria-label="選擇股票"></select>
+        <span class="origin"><span id="sourceName"></span><span id="clockState" hidden></span></span>
+        <button id="boardWindow" title="開啟完整工作台" hidden>工作台</button>
+        <button id="duplicate" title="開啟同股新小窗" aria-label="開啟同股新小窗">＋</button>
+      </header>
+      <div id="liveScope" hidden></div>
+      <section class="quote">
+        <strong id="last">—</strong><span id="move">—</span>
+        <span id="when">—</span>
+        <div class="axisTools">
+          <button id="freeze" aria-pressed="true" aria-label="固定價梯">固定</button>
+          <button id="center" aria-keyshortcuts="Home" title="固定並置中至最新成交價（Home）">置中</button>
+        </div>
+      </section>
+      <section id="quantity">
+        <select id="condition" aria-label="交易類別"></select>
+        <label for="lots">張數</label>
+        <input type="number" inputmode="numeric" min="1" step="1" value="1" id="lots" />
+        <button data-lots="1">1</button><button data-lots="2">2</button><button data-lots="3">3</button>
+        <button data-lots="5">5</button><button data-lots="10">10</button>
+        <select id="validity" aria-label="委託效期">
+          <option>ROD</option>
+          <option>IOC</option>
+          <option>FOK</option>
+        </select>
+      </section>
+      <div class="depthBar" role="img" aria-label="等待五檔" style="visibility:hidden"><i id="balance"></i></div>
+      <div class="columns">
+        <span class="mine buy">我的買單</span><span>五檔買量</span><span>價格</span><span>五檔賣量</span><span class="mine sell">我的賣單</span>
+      </div>
+      <div id="flashRows" role="group" aria-label="價格梯" aria-describedby="cellHint"></div>
+      <div id="gridHelp">
+        <button id="above" disabled>↑ 一檔</button>
+        <span id="cellHint">左鍵掛單　右鍵減量　格內為餘量</span>
+        <button id="below" disabled>↓ 一檔</button>
+      </div>
+      <div id="marketRow">
+        <button class="buy" id="marketBuy" disabled>市買 IOC</button>
+        <button class="sell" id="marketSell" disabled>市賣 IOC</button>
+      </div>
+      <div class="balances"><span id="funds">可用 —</span><span id="stockLeft">可賣 —</span></div>
+      <div id="notice" role="status">正在連線…</div>
+      <section class="orders">
+        <div class="caption"><span id="workingCount">委託中</span><span id="recent"></span></div>
+        <div id="working"></div>
+      </section>
+      <footer>
+        <b id="executionName">連線中</b>
+        <button id="confirmToggle" disabled role="switch" aria-checked="true" aria-label="本窗逐筆確認">
+          逐筆確認
+        </button>
+        <button id="recover" hidden title="請先核對委託明細。恢復後沿用總開關設定，不會重送上一次操作。">
+          核對後恢復
+        </button>
+        <button id="globalToggle" title="所有閃電窗的逐筆確認設定">總開關</button>
+        <span id="link"></span>
+      </footer>
+    </main>
+    <dialog id="modeDialog" aria-labelledby="modeTitle">
+      <h2 id="modeTitle">關閉本窗逐筆確認？</h2>
+      <p id="modeHint"></p>
+      <div class="actions">
+        <button id="keepAsk" autofocus>取消</button><button id="goDirect">本窗免確認</button>
+      </div>
+    </dialog>
+    <dialog id="globalDialog">
+      <section id="globalSettings" class="flashPolicy"></section>
+      <button id="closeGlobal">完成</button>
+    </dialog>
+    <dialog id="check" aria-labelledby="checkTitle">
+      <h2 id="checkTitle"></h2>
+      <div id="review"></div>
+      <p id="checkContext"></p>
+      <div id="failure" role="alert"></div>
+      <div class="actions"><button id="return" autofocus>取消</button><button id="submit"></button></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+/* Shared by the board, dialogs and compact tickets. Red/green always describe the market. */
+:root {
+  color-scheme: dark;
+  --bg: #070a0f;
+  --panel: #11161e;
+  --base: #0c1017;
+  --field: #1a2230;
+  --hover: #222e3e;
+  --ink: #f1f5fc;
+  --muted: #9cacc0;
+  --soft: #c2cddd;
+  --line: #2a3443;
+  --hair: #202a37;
+  --edge: #39495c;
+  --brand: #00a8ff;
+  --brand-ink: #54c5ff;
+  --accent: #68c8ff;
+  --accent-hover: #95dcff;
+  --on-accent: #041323;
+  --sel: #0e2b43;
+  --highlight: #204966;
+  --red: #ff6677;
+  --green: #32dba7;
+  --on-buy: #26050c;
+  --on-sell: #002017;
+  --gold: #ffc168;
+  --warning: #362716;
+  --amber-line: #90602a;
+  --positive: #3b1e29;
+  --negative: #0c332b;
+  --shade-buy: #ff536052;
+  --shade-sell: #13d5974d;
+  --graph: #33baff;
+  --graph-top: #00a9ff42;
+  --graph-bottom: #00a9ff03;
+  --axis: #8191a7;
+  --ma: #bca4ff;
+  --study-teal: #38cccb;
+  --a: #60caff;
+  --b: #d2adff;
+  --c: #ffc168;
+  --scrim: #030711b8;
+  --shadow: #02050c87;
+  --sans: 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei', sans-serif;
+  --numbers: Bahnschrift, 'Cascadia Mono', Consolas, 'Microsoft JhengHei UI', monospace;
+  --label: color-mix(in srgb, var(--field) 67%, var(--panel));
+  --lamp: polygon(0 0, 23% 0, 59% 44%, 100% 44%, 100% 56%, 59% 56%, 23% 100%, 0 100%, 38% 50%);
+  --cut: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  --corners: 2px;
+  font-variant-numeric: tabular-nums lining-nums;
+  accent-color: var(--brand);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #e1e5eb;
+  --panel: #fff;
+  --base: #f6f8fb;
+  --field: #f0f3f7;
+  --hover: #e5ebf2;
+  --ink: #121925;
+  --muted: #506075;
+  --soft: #354459;
+  --line: #d1d9e3;
+  --hair: #e5e9ef;
+  --edge: #aebdce;
+  --brand: #db2c1d;
+  --brand-ink: #bc2518;
+  --accent: #24476d;
+  --accent-hover: #17365c;
+  --on-accent: #fff;
+  --sel: #e2edf8;
+  --highlight: #b2cee5;
+  --red: #bd1635;
+  --green: #007357;
+  --on-buy: #fff;
+  --on-sell: #fff;
+  --gold: #875008;
+  --warning: #fff1d6;
+  --amber-line: #bd7516;
+  --positive: #ffe9ed;
+  --negative: #e0f5ee;
+  --shade-buy: #ed1c4038;
+  --shade-sell: #00a87440;
+  --graph: #1263a1;
+  --graph-top: #2a7fb527;
+  --graph-bottom: #2a7fb502;
+  --axis: #65768e;
+  --ma: #7042b0;
+  --study-teal: #007e80;
+  --a: #115ca0;
+  --b: #7b32aa;
+  --c: #96550b;
+  --scrim: #18233273;
+  --shadow: #101c2d2b;
+}
+* {
+  scrollbar-color: var(--edge) transparent;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#themeToggle svg { width: 17px; height: 17px; }
+.themeChoice {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.themeChoice button {
+  flex: 1;
+  min-height: 37px;
+  border: 1px solid var(--edge);
+}
+.themeChoice button[aria-pressed='true'] {
+  border-color: var(--brand);
+  color: var(--ink);
+  background: var(--field);
+  box-shadow: inset 0 -3px var(--brand);
+}
+.themeChoice button::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  transform: skew(-16deg);
+  background: linear-gradient(125deg, #11161e 50%, #00a8ff 50%);
+}
+.themeChoice button[data-theme-name='light']::before {
+  background: linear-gradient(125deg, #e1e5eb 50%, #db2c1d 50%);
+}

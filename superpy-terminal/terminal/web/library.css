@@ -1,0 +1,848 @@
+/* The same display-only renderer is used for saved panels and synthetic previews. */
+#newWindow {
+  border: 1px solid var(--edge);
+  gap: 5px;
+  white-space: nowrap;
+  color: var(--soft);
+  font-size: 13px;
+}
+#newWindow i {
+  display: flex;
+}
+#newWindow svg {
+  width: 16px;
+  height: 16px;
+}
+.tileHead h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 34px;
+}
+.tileHead .panelSymbol {
+  flex-shrink: 0;
+  color: var(--soft);
+}
+.tileHead .linkMode {
+  display: flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-right: 4px;
+  gap: 4px;
+  color: var(--a);
+  background: var(--sel);
+  border-radius: var(--corners);
+  font-size: 12px;
+}
+.tileHead .linkMode svg {
+  width: 13px;
+  height: 13px;
+}
+.tileHead .pinned .linkMode {
+  color: var(--gold);
+  background: var(--warning);
+}
+.tileHead .only-icon {
+  flex-shrink: 0;
+}
+@container (max-width:430px) {
+  .tileHead .linkMode {
+    padding: 3px;
+  }
+  .linkMode span {
+    display: none;
+  }
+}
+@container (max-width:340px) {
+  .tileHead .linkName {
+    display: none;
+  }
+  .tileHead .panelSymbol {
+    padding-inline: 0;
+  }
+}
+@container (max-width:245px) {
+  .tileHead .tileGrip {
+    display: none;
+  }
+  .tile .tileHead {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+}
+.tileHead .tileHint {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tileHead [data-tool='detach'] {
+  color: var(--soft);
+}
+[data-kind='custom'] .tileHead h2 {
+  color: var(--ink);
+}
+.customBlock {
+  padding: 9px 0 6px;
+  position: relative;
+}
+.customBlock + .customBlock {
+  border-top: 1px solid var(--line);
+}
+/* A chart owns one time axis for candles and every indicator pane. */
+.customBlock[data-block='chart']:only-child,
+.customBlock[data-block='heatmap']:only-child {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.customBlock:is([data-block='chart'], [data-block='heatmap']) .blockBody {
+  flex: 1;
+  position: relative;
+  min-height: 255px;
+}
+.customBlock[data-block='chart'] .blockBody {
+  min-height: calc(220px + 94px * var(--panes, 0));
+}
+/* Single charts can shrink with their tile. Stacked blocks keep their reading height. */
+.tileBody .customBlock[data-block='chart']:only-child .blockBody {
+  min-height: calc(186px + 34px * var(--panes, 0));
+}
+@container (max-height: 310px) {
+  .tileBody .customBlock[data-block='chart']:only-child {
+    padding-block: 3px 1px;
+  }
+}
+.customBlock[data-block='chart'] canvas {
+  position: absolute;
+  inset: 0;
+}
+.studyLegend, .studyMessage {
+  position: absolute;
+  pointer-events: none;
+  font-size: 12px;
+  color: var(--soft);
+}
+.studyLegend {
+  top: 8px;
+  left: 15px;
+  right: 8px;
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.studyMessage { inset: 45% 0 auto; text-align: center; }
+.customBlock[data-block='heatmap'] .blockBody {
+  padding: 0 10px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.heatNote { font-size: 12px; color: var(--soft); }
+.heatTiles { flex: 1; min-height: 145px; position: relative; }
+.heatTiles button {
+  --heat: var(--muted);
+  position: absolute;
+  container-type: size;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 2px solid var(--panel);
+  overflow: hidden;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--heat) var(--shade), var(--panel));
+}
+.heatTiles button[data-tone="up"] { --heat: var(--red); }
+.heatTiles button[data-tone="down"] { --heat: var(--green); }
+.heatTiles button[data-heat]:is(:hover, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--heat) var(--shade), var(--panel));
+}
+.heatTiles button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--heat); }
+.heatTiles button:hover, .heatTiles button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.heatTiles strong, .heatTiles b, .heatTiles small {
+  max-width: 94%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.heatTiles strong { font-size: clamp(11px, 7cqw, 17px); }
+.heatTiles b { font-size: clamp(11px, 9cqw, 22px); }
+.heatTiles small { font-size: 11px; }
+@container (height < 76px) { .heatTiles small { display: none; } }
+@container (height < 40px) { .heatTiles b { display: none; } }
+.heatMembers {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
+  overflow: auto;
+  white-space: nowrap;
+  min-height: 28px;
+  max-height: 60px;
+}
+.heatMembers strong { font-size: 12px; margin-right: 5px; }
+.heatMembers button { font-size: 12px; padding: 5px 8px; background: var(--sel); }
+.wide:has(#indicatorManager) { width: min(788px, 95vw); }
+.indicatorReview table { width: 100%; table-layout: fixed; }
+.indicatorReview th, .indicatorReview td { text-align: left; padding: 8px; height: auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.indicatorReview th:first-child { width: 56px; }
+.indicatorReview td:first-child { color: var(--accent); }
+.indicatorReview td:last-child { background: var(--label); }
+#modal:has(#indicatorManager) #body { padding: 0 20px; }
+#indicatorManager { font-size: 13px; }
+.studyContext, .studyHeading, .studyChoices, .studyActions, .studyFields { display: flex; align-items: center; gap: 6px; }
+.studyContext, .studyHeading { justify-content: space-between; flex-wrap: wrap; }
+.studyContext { padding: 14px 0 0; font-size: 14px; }
+.studyContext strong { overflow-wrap: anywhere; }
+.studyContext span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.studyGroup { margin-top: 15px; border: 1px solid var(--line); border-radius: var(--corners); }
+.studyHeading { background: var(--label); padding: 9px 12px; }
+#body .studyHeading h3 { font-size: 14px; margin: 0; white-space: nowrap; }
+.studyHeading small { font: 12px var(--numbers); color: var(--muted); margin-left: 6px; }
+.studyChoices { flex-wrap: wrap; }
+.studyChoices button { font-size: 12px; gap: 3px; padding: 6px 9px; color: var(--accent); background: var(--base); border: 1px solid var(--edge); }
+.studyChoices button:not(:disabled):hover { background: var(--sel); border-color: var(--brand); }
+.studyChoices svg { width: 13px; height: 13px; }
+.studyRow { display: grid; grid-template-columns: 129px 1fr auto; align-items: center; padding: 9px 11px; gap: 12px; border-top: 1px solid var(--line); }
+.studyRow:focus-within { background: color-mix(in srgb, var(--sel) 45%, transparent); }
+.studyRow[data-hidden=true] .studyName b, .studyRow[data-hidden=true] .studyFields { opacity: .65; }
+.studyRow[data-hidden=true] .studyName small { color: var(--gold); }
+.studyRow [data-color=blue] { --plot: var(--graph); }
+.studyRow [data-color=gold] { --plot: var(--gold); }
+.studyRow [data-color=green] { --plot: var(--green); }
+.studyRow [data-color=red] { --plot: var(--red); }
+.studyRow [data-color=violet] { --plot: var(--b); }
+.studyRow [data-color=teal] { --plot: var(--study-teal); }
+.studyName { padding-left: 10px; border-left: 3px solid var(--plot, var(--muted)); }
+.studyName b { display: block; overflow-wrap: anywhere; }
+.studyName small { color: var(--muted); font-size: 11px; }
+.studyFields { gap: 9px; }
+.studyFields label { flex: 0 1 84px; min-width: 0; font-size: 11px; color: var(--soft); }
+.studyFields label:has([data-field=multiplier]) { flex-basis: 100px; }
+.studyFields input, .studyFields select { display: block; width: 100%; min-width: 0; margin-top: 3px; padding: 4px 6px; height: 29px; font-size: 13px; color: var(--ink); background: var(--field); border: 1px solid var(--edge); border-radius: var(--corners); }
+.studyFields input { font-family: var(--numbers); }
+.studyFields input:invalid { border-color: var(--red); }
+.studyFields select { color: var(--plot); }
+.studyFields select option { color: var(--ink); background: var(--field); }
+.studyFields .inkPicker { flex-basis: 58px; }
+.studyActions { gap: 3px; }
+.studyActions button { height: 29px; padding: 5px; color: var(--soft); font-size: 12px; }
+.studyActions svg { width: 15px; height: 15px; }
+.studyActions [data-action=remove]:hover { color: var(--red); }
+.noStudies, .studyFull { color: var(--muted); font-size: 12px; padding: 10px 12px; }
+.studyFull { padding-top: 0; }
+#body .studyHelp { font-size: 12px; margin-bottom: 0; }
+#studyError { color: var(--red); }
+#studyError:not(:empty) { margin-top: 8px; }
+#indicatorManager .panelButtons { margin-top: 10px; padding: 11px 0 15px; background: var(--panel); position: sticky; bottom: 0; border-top: 1px solid var(--line); }
+#indicatorManager .panelButtons button { font-size: 13px; padding: 8px 10px; }
+@media (max-width: 760px) {
+  #modal:has(#indicatorManager) #body { padding: 0 12px; }
+  .studyRow { grid-template-columns: 1fr auto; gap: 8px; }
+  .studyFields { grid-column: 1/-1; grid-row: 2; }
+  .studyChoices { gap: 4px; }
+  .studyChoices button { padding: 6px; }
+  .studyHeading { padding: 8px; }
+  #indicatorManager .panelButtons { gap: 4px; flex-wrap: wrap; }
+  #indicatorManager .panelButtons button { font-size: 12px; padding: 8px 6px; }
+}
+#legend.withStudies { overflow: hidden; max-height: 18px; right: 3px; white-space: nowrap; }
+#legend.withStudies span { overflow: hidden; text-overflow: ellipsis; }
+.blockTitle {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 12px 5px;
+}
+.customBlock .panelFacts {
+  height: auto;
+  min-height: 0;
+  grid-template-columns: repeat(min(var(--fields), 3), minmax(0, 1fr));
+  padding: 3px 12px 8px;
+  row-gap: 10px;
+}
+.customBlock .panelFacts b {
+  font-size: 16px;
+}
+.customBlock .panelFacts small {
+  font-size: 12px;
+}
+.customBlock .pressure {
+  height: auto;
+  padding: 4px 12px 8px;
+  min-height: 0;
+}
+.customBlock .splitBar {
+  margin: 7px 12px;
+}
+.customBlock .pressure .splitBar {
+  margin: 7px 0;
+}
+.customBlock .missingValue,
+.mutedNote {
+  font-size: 12px;
+  color: var(--soft);
+  padding: 8px 12px;
+}
+.customBlock:is([data-block='trend'], [data-block='threeLineBreak']) .blockBody {
+  height: 174px;
+}
+.customBlock:only-child:is([data-block='trend'], [data-block='threeLineBreak']) {
+  height: 100%;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+}
+.customBlock:only-child:is([data-block='trend'], [data-block='threeLineBreak']) .blockBody {
+  flex: 1;
+  min-height: 100px;
+}
+.breakChart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  padding: 0 12px 4px;
+  gap: 6px 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.breakChart svg {
+  width: 100%;
+  height: 100%;
+}
+.breakScale,
+.breakNote {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.breakScale {
+  flex-direction: column;
+  text-align: right;
+}
+.breakNote {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+.customBlock .blockBody table th {
+  position: static;
+}
+.customBlock .blockBody table td {
+  height: 29px;
+}
+.customBlock .blockBody table th {
+  height: 25px;
+}
+.customBlock .blockBody table th,
+.customBlock .blockBody table td {
+  font-size: 12.5px;
+  padding: 3px 9px;
+}
+@container (max-width:320px) {
+  .tileHead {
+    gap: 4px;
+    padding: 0 5px;
+  }
+  .customBlock .panelFacts b {
+    font-size: 13px;
+  }
+  .customBlock .blockBody table td,
+  .customBlock .blockBody table th {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+  .customBlock .panelFacts {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+}
+dialog.wide:has(#shelf),
+dialog.wide:has(#panelReview) {
+  width: min(906px, 96vw);
+  max-height: 94dvh;
+}
+dialog:has(#shelf) #body,
+dialog:has(#panelReview) #body {
+  padding: 10px 19px 15px;
+}
+#shelf,
+#panelReview {
+  min-width: 0;
+}
+.shelfTop,
+.shelfTabs,
+.shelfFoot,
+.shelfName,
+.exampleButtons,
+#sampleTools,
+.shelfRow,
+.shelfPick,
+.shelfTop label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.shelfTop label {
+  padding: 0 12px;
+  flex: 1;
+  min-width: 0;
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: var(--corners);
+  color: var(--muted);
+}
+.shelfTop label:focus-within {
+  border-color: var(--accent);
+}
+.shelfTop input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  height: 37px;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.shelfTop svg,
+#shelfRows h3 svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.shelfTop button,
+.exampleButtons button,
+.shelfIntro button {
+  padding: 8px 12px;
+  min-height: 36px;
+  border: 1px solid var(--edge);
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--field);
+  color: var(--soft);
+}
+button.shelfCreate {
+  background: var(--sel);
+  color: var(--ink);
+  border-color: var(--highlight);
+}
+button.shelfNotice {
+  color: var(--gold);
+  border-color: var(--amber-line);
+  background: var(--warning);
+}
+.shelfTabs {
+  border-bottom: 1px solid var(--line);
+  margin: 10px 0 14px;
+  gap: 16px;
+  overflow-x: auto;
+}
+.shelfTabs button {
+  border-radius: 0;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 4px 11px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.shelfTabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+.shelfTabs small {
+  color: inherit;
+  font: 12px var(--numbers);
+}
+.shelfGrid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.91fr) minmax(0, 1.6fr);
+  gap: 20px;
+}
+#shelfRows,
+#shelfPreview,
+.reviewDetails {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#shelfRows,
+#shelfPreview {
+  height: clamp(340px, 62dvh, 530px);
+}
+#shelfRows {
+  padding-right: 8px;
+}
+#body #shelfRows h3 {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 7px 6px;
+}
+#body #shelfRows h3:first-child {
+  margin-top: 3px;
+}
+.shelfRow {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--corners);
+  gap: 0;
+  min-height: 39px;
+  padding-right: 5px;
+}
+.shelfRow:hover {
+  background: var(--hover);
+}
+.shelfRow.chosen {
+  background: var(--sel);
+  border-color: var(--highlight);
+  box-shadow: inset 3px 0 var(--brand);
+  color: var(--ink);
+}
+.shelfRow button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--accent);
+}
+.shelfRow .only-icon {
+  width: 29px;
+  height: 29px;
+  background: var(--field);
+  border: 1px solid var(--edge);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.shelfRow .only-icon:hover:not(:disabled) {
+  background: var(--sel);
+  color: var(--ink);
+}
+.shelfRow .only-icon svg {
+  width: 15px;
+  height: 15px;
+}
+.shelfPick {
+  min-width: 0;
+  justify-content: space-between;
+  flex: 1;
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  white-space: normal;
+}
+.shelfPick small {
+  color: var(--muted);
+  margin-left: auto;
+  font: 12px var(--numbers);
+}
+#shelfPreview {
+  display: flex;
+  flex-direction: column;
+}
+.shelfName {
+  font-size: 17px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.shelfName strong {
+  min-width: 0;
+}
+.shelfName select,
+#sampleTools select {
+  min-height: 29px;
+  font-size: 12px;
+  padding: 4px 7px;
+  max-width: 100%;
+}
+.shelfName select {
+  flex-shrink: 0;
+}
+#body #shelfPreview p {
+  margin: 6px 0 12px;
+}
+.samplePanel {
+  min-height: 202px;
+  background: var(--panel);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--edge);
+  border-radius: var(--corners);
+  flex: 1;
+  container-type: inline-size;
+}
+#sampleTools {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  min-height: 42px;
+  padding: 7px 10px;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.sampleTag,
+.reviewKind {
+  margin-right: auto;
+  color: var(--gold);
+  font-size: 12px;
+}
+.sampleTag::before {
+  content: '';
+  display: inline-block;
+  vertical-align: 2px;
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+#sampleBody {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+/* The shelf already describes its recipe. Give the entire example to the plot,
+   including the bottom time labels, without changing sizes on the workspace. */
+#shelfPreview #sampleBody .customBlock:is([data-block='chart'], [data-block='heatmap']):only-child {
+  padding: 0;
+}
+#shelfPreview #sampleBody .customBlock:is([data-block='chart'], [data-block='heatmap']):only-child .blockTitle {
+  display: none;
+}
+#shelfPreview #sampleBody .customBlock[data-block='chart']:only-child .blockBody {
+  min-height: 190px;
+}
+#shelfPreview #sampleBody .customBlock[data-block='heatmap']:only-child .blockBody {
+  padding-top: 8px;
+  min-height: 218px;
+}
+#shelfPreview #sampleBody .heatTiles {
+  min-height: 100px;
+}
+#sampleBody:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+#sampleBody .miniChart {
+  min-height: 125px;
+}
+.shelfScope,
+.shelfFoot,
+.shelfEmpty,
+.exampleButtons span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.shelfScope {
+  padding-top: 12px;
+}
+#shelfPreview .panelButtons {
+  margin-top: 12px;
+}
+#shelfPreview .panelButtons,
+.specEditor .panelButtons,
+#panelReview .panelButtons {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shelfFoot {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.shelfEmpty,
+.shelfIntro {
+  padding: 19px 12px;
+  line-height: 1.9;
+}
+.shelfIntro {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 100%;
+  text-align: center;
+  border: 1px dashed var(--edge);
+  border-radius: var(--corners);
+  background: var(--base);
+}
+.shelfIntro svg {
+  width: 38px;
+  height: 38px;
+  color: var(--accent);
+}
+#body .shelfIntro p {
+  max-width: 285px;
+}
+#libError:not(:empty) {
+  font-size: 13px;
+  padding: 10px 12px;
+  margin-top: 9px;
+  color: var(--red);
+  background: var(--positive);
+  border-radius: var(--corners);
+  white-space: normal;
+}
+#panelReview .shelfGrid {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.35fr);
+}
+.reviewDetails,
+#panelReview .samplePanel {
+  height: clamp(320px, 52dvh, 464px);
+}
+.reviewDetails {
+  overflow-wrap: anywhere;
+}
+#body .reviewDetails h3 {
+  font-size: 19px;
+  margin: 9px 0 7px;
+}
+.reviewDetails ol {
+  list-style: decimal-leading-zero;
+  padding: 0 0 0 30px;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.reviewDetails ol li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.reviewDetails li::marker {
+  color: var(--accent);
+  font: 13px var(--numbers);
+}
+.reviewDetails small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.reviewDetails summary,
+.specEditor summary {
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 7px 0;
+}
+.reviewDetails pre,
+.specEditor textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 var(--numbers);
+  width: 100%;
+  background: var(--base);
+  border-radius: var(--corners);
+  color: var(--ink);
+  padding: 10px;
+}
+.specEditor textarea {
+  resize: vertical;
+  border: 1px solid var(--edge);
+  min-height: 124px;
+  margin-top: 8px;
+}
+.specEditor textarea:focus {
+  outline: 1px solid var(--accent);
+}
+#specInput {
+  height: min(34dvh, 308px);
+  min-height: 128px;
+}
+.exampleButtons {
+  margin: 10px 0 15px;
+  flex-wrap: wrap;
+}
+.exampleButtons button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 0;
+}
+.specEditor label {
+  font-size: 13px;
+  color: var(--soft);
+}
+@media (max-width: 1260px) {
+  #newWindow span {
+    display: none;
+  }
+  #newWindow {
+    padding: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .shelfGrid,
+  #panelReview .shelfGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #shelfRows {
+    height: auto;
+    max-height: 205px;
+    border-bottom: 1px solid var(--line);
+  }
+  #shelfPreview {
+    height: auto;
+  }
+  .samplePanel {
+    min-height: 260px;
+    max-height: 375px;
+    flex: auto;
+  }
+  #shelfPreview .samplePanel:has([data-block='chart'], [data-block='heatmap']) {
+    min-height: 306px;
+  }
+  .reviewDetails {
+    height: auto;
+    max-height: 235px;
+  }
+  .shelfTabs button {
+    font-size: 13px;
+  }
+  .shelfTabs {
+    gap: 10px;
+  }
+  .shelfTop {
+    flex-wrap: wrap;
+  }
+  .shelfTop label {
+    min-width: 146px;
+  }
+  .shelfTop button {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  #panelReview .samplePanel {
+    height: 285px;
+  }
+  .shelfFoot span + span {
+    display: none;
+  }
+  dialog:has(#shelf) #body,
+  dialog:has(#panelReview) #body {
+    padding: 8px 13px 15px;
+  }
+  .shelfGrid .panelButtons .grow {
+    display: none;
+  }
+  .shelfGrid .panelButtons {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 500px) {
+  .shelfTop label {
+    flex-basis: 100%;
+  }
+  .shelfTop button {
+    flex: auto;
+  }
+  .shelfTabs {
+    gap: 4px;
+  }
+  .shelfTabs button {
+    padding: 8px 4px;
+  }
+}

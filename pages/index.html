@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super Powers · feat. SuperPy｜你的 AI 台股交易工作站</title>
+  <meta name="description" content="在 K 線疊上兩組布林通道、加入 RSI 和產業熱力圖。請自己的 AI 排版，設定盤中提醒，逐筆回放觸發前後的成交。Windows 版可用合成行情免登入練習。">
+  <meta name="theme-color" content="#070a0f">
+  <meta property="og:title" content="Super Powers｜想怎麼看盤，就跟 AI 說。">
+  <meta property="og:description" content="為台股打造的 Windows 交易工作站。盤前請 AI 排版面，盤中設定到價與回落提醒，盤後回到觸發的那一筆。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    try {
+      const mode = new URLSearchParams(location.search).get('theme') || localStorage.getItem('super-powers-site-theme')
+      if (mode === 'light') {
+        document.documentElement.dataset.theme = 'light'
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="experience.css">
+  <script defer src="site.js"></script>
+  <script defer src="experience.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">跳到主要內容</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M2 23 16 4 48 4 42 12 20 12 16 17 36 17 29 25 4 25Z"/>
+      <path d="M46 25 32 44 0 44 6 36 28 36 32 31 12 31 19 23 44 23Z"/>
+      <g class="brandDetail" transform="translate(24 24) skewX(-14) scale(.2) translate(-18 -27)" fill="none" stroke="#090f18" stroke-width="2.55" opacity=".13" pointer-events="none">
+        <path d="M18 49V3L30 11L18 19 M6 37L30 21V42 M15 15L6 21L30 37 M6 21V42"/>
+        <path d="M6 42L12 48L18 42L24 48L30 42"/>
+      </g>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8m0-15.6L18 6M6 18l-1.8 1.8"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.3 9.3 0 0 1 10 3.2 9.2 9.2 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.4 5.8 3.6-5.8 3.6Z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 9v6m4-6v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4c1 6 2 7.4 8 8.5-6 1.1-7 2.5-8 8.5-1.1-6-2.2-7.4-8-8.5C7.8 11.4 8.9 10 10 4Z"/><path d="M19 2v6m-3-3h6"/></symbol>
+    <symbol id="workbench" viewBox="0 0 40 40"><path d="M19 6H4v28h31V21M4 14h14m-4 0v20"/><path d="M28 3c1.1 6.7 2.5 8.1 9 9-6.5 1.2-7.9 2.4-9 9-1-6.6-2.3-7.8-9-9 6.7-.9 8-2.3 9-9Z"/></symbol>
+    <symbol id="steamer-icon" viewBox="0 0 40 40"><path d="m4 14 16-9 16 9-16 9-16-9Zm0 7 16 9 16-9M4 28l16 9 16-9"/></symbol>
+    <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="1.5"/><path d="M4 16H3V2h13v2"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="panes" viewBox="0 0 40 40"><path d="M3 6h34v28H3zm0 7h34M14 13v21m12-21v21"/></symbol>
+    <symbol id="bolt" viewBox="0 0 40 40"><path d="M22 3 6 23h12l-3 14 19-22H22l5-12z"/></symbol>
+    <symbol id="clock" viewBox="0 0 40 40"><path d="M5 17a15.5 15.5 0 1 1 1.8 11M4 8v10h10M21 11v10l6 4"/></symbol>
+  </svg>
+
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Super Powers feat. SuperPy 首頁">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span><img src="assets/wordmark.svg" alt="Super Powers" width="381" height="30"><i>feat. SuperPy</i></span>
+      </a>
+      <nav id="links" aria-label="主要導覽">
+        <a href="#charts">看盤版面</a>
+        <a href="#agent">AI 工作區</a>
+        <a href="#steamer">盤中提醒</a>
+        <a href="#demo">點價預覽</a>
+        <a href="#start">Windows 版</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a class="guide-entry" href="guide.html"><span>圖文</span>上手<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+      <div class="theme" role="group" aria-label="切換網站外觀">
+        <label title="亮色模式・競速紅">
+          <input type="radio" name="theme" value="light" aria-label="亮色模式，競速紅">
+          <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>
+        </label>
+        <label title="暗色模式・電光藍">
+          <input type="radio" name="theme" value="dark" aria-label="暗色模式，電光藍" checked>
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        </label>
+      </div>
+      <button class="hamburger" aria-label="展開導覽" aria-controls="links" aria-expanded="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="showcase" id="features" aria-label="Super Powers 專案特色">
+      <div class="hero">
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <div id="message" aria-live="polite" aria-atomic="true">
+              <h1><span>想怎麼看盤，</span><strong>就跟 AI 說。</strong></h1>
+              <p>自選股、布林通道、熱力圖，一次排好。<br>設好盤中提醒，條件到了再回來看。</p>
+            </div>
+            <div class="actions">
+              <a class="action primary" href="#agent">
+                <svg class="icon" aria-hidden="true"><use href="#play-icon"/></svg><span>體驗 AI 排版</span>
+              </a>
+              <a class="action secondary" href="#start"><span>Windows 版</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <p class="platform"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows 台股交易工作站<span></span>網頁體驗免安裝</p>
+          </div>
+        </div>
+        <div class="scene">
+          <a class="monitor" href="assets/workspace-dark.png" data-shot="workspace" aria-label="放大自選股、指標與產業熱力圖，商品與行情均為虛構">
+            <img class="display" src="assets/workspace-dark.png" width="1504" height="856" alt="Super Powers 工作區，左邊是自選股，中間看布林通道與 RSI，右邊是自選股產業熱力圖" fetchpriority="high">
+            <img class="floating" src="assets/flash-dark.png" loading="lazy" width="370" height="663" alt="閃電下單小窗" hidden>
+            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>放大畫面</span>
+          </a>
+          <a href="#charts" class="request-strip">
+            <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+            <span>在這張圖再加一組布林通道。</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="selector">
+        <div class="wrap feature-list" role="group" aria-label="切換上方功能介紹和工作台畫面">
+          <a href="assets/workspace-dark.png" data-scene="workspace" class="selected">
+            <svg class="icon" aria-hidden="true"><use href="#workbench"/></svg>
+            <span><b>AI 工作區</b><small>把指標與熱力圖排在一起</small></span>
+          </a>
+          <a href="assets/steamer-dark.png" data-scene="steamer">
+            <svg class="icon" aria-hidden="true"><use href="#steamer-icon"/></svg>
+            <span><b>盤中提醒</b><small>到價、成交量達標或高點回落</small></span>
+          </a>
+          <a href="assets/linked-dark.png" data-scene="linked">
+            <svg class="icon" aria-hidden="true"><use href="#panes"/></svg>
+            <span><b>三股連動</b><small>對照同一分鐘的三檔走勢</small></span>
+          </a>
+          <a href="assets/flash-dark.png" data-scene="flash">
+            <svg class="icon" aria-hidden="true"><use href="#bolt"/></svg>
+            <span><b>閃電下單</b><small>在價格梯上掛單、刪減張數</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section charts" id="charts" aria-labelledby="charts-title">
+      <div class="wrap">
+        <div class="chart-lead">
+          <h2 id="charts-title">一張 K 線，<span>看兩組布林。</span></h2>
+          <p>同一檔股票，你想看多長的週期？<br>保留原來的通道，再加一組短週期來對照。</p>
+        </div>
+        <div class="chart-desk">
+          <div class="chart-options" role="group" aria-label="切換工作台實際畫面">
+            <button type="button" data-chart="bands" aria-controls="chart-frame" aria-pressed="true">
+              <span>01</span><strong>兩組布林與 RSI</strong>
+            </button>
+            <button type="button" data-chart="indicators" aria-controls="chart-frame" aria-pressed="false">
+              <span>02</span><strong>右鍵調整指標</strong>
+            </button>
+            <button type="button" data-chart="workspace" aria-controls="chart-frame" aria-pressed="false">
+              <span>03</span><strong>產業熱力圖</strong>
+            </button>
+            <button type="button" data-chart="library" aria-controls="chart-frame" aria-pressed="false">
+              <span>04</span><strong>從面板庫加入</strong>
+            </button>
+          </div>
+          <a id="chart-frame" data-shot="bands" href="assets/bands-dark.png">
+            <img src="assets/bands-dark.png" loading="lazy" width="1504" height="856" alt="同一張 K 線疊上藍、金兩組布林通道，下方保留成交量與 RSI">
+            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>放大畫面</span>
+          </a>
+          <div class="chart-info" aria-live="polite">
+            <p>藍線是 20 期、2 倍，金線是 10 期、1.5 倍。兩組共用同一段 K 線，下方還留著成交量和 RSI。</p>
+            <a class="link" href="guide.html#indicators">跟著圖解加一組<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section agent" id="agent" aria-labelledby="agent-title">
+      <div class="wrap split">
+        <div class="guide">
+          <h2 id="agent-title">盤前，<span>請 AI 排版面</span></h2>
+          <p class="intro"><span class="try-it">選一句話，看看 AI Agent 會怎麼安排。</span><span class="simple-preview">請自己的 AI Agent 設計面板、整理自選股。</span>先確認有沒有需要的資料，再選擇要套用的提案。</p>
+          <div class="requests" role="group" aria-label="選一句話預覽 AI 提案">
+            <button type="button" data-request="panel" aria-pressed="true" aria-controls="panel-proposal">
+              <span>製作面板</span>
+              <strong>一起看成交價、五檔委買占比和前三檔。</strong>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button type="button" data-request="layout" aria-pressed="false" aria-controls="layout-proposal">
+              <span>調整自選與版面</span>
+              <strong>把映月電排在自選股第一位。左邊看星嶼科分 K，右邊看映月電分時。</strong>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+          <div class="guide-links">
+            <button type="button" class="link" id="copy-request">
+              <svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span>複製提問範例</span>
+            </button>
+            <a class="link" href="#connect">如何連接 AI Agent<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="link" href="guide.html#ai">看單次授權圖解<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="copy-fallback" hidden>
+            <label for="copy-text">將這段範例貼到工作台的「AI」，再複製提示詞給 Agent。</label>
+            <textarea id="copy-text" rows="4" readonly></textarea>
+          </div>
+          <p id="copy-status" class="sr" role="status"></p>
+        </div>
+        <div class="proposal">
+          <div class="simple-preview">
+            <a href="assets/proposal-dark.png" data-shot="proposal"><img src="assets/proposal-dark.png" width="1504" height="856" loading="lazy" alt="面板提案的桌面預覽"></a>
+            <p>收到提案後，按右上角的「AI MCP」檢查。按「建立並開啟」立刻看到結果，也可以只存入面板庫。</p>
+          </div>
+          <div class="terminal try-it">
+            <div class="console-title">
+              <svg class="icon" aria-hidden="true"><use href="#spark"/></svg>
+              <h3 aria-live="polite" id="proposal-title">預覽自訂面板</h3>
+              <span>合成預覽</span>
+            </div>
+            <div id="panel-proposal">
+              <div id="panel-sample">
+                <div class="console-row">
+                  <b>盤口強弱與成交</b>
+                  <div class="switcher" role="group" aria-label="切換預覽商品">
+                    <button type="button" data-symbol="SP01" aria-pressed="true">星嶼科</button>
+                    <button type="button" data-symbol="SP02" aria-pressed="false">雲瀾</button>
+                  </div>
+                </div>
+                <dl class="metrics" aria-live="polite" aria-atomic="true">
+                  <div><dt>成交價</dt><dd id="last"></dd></div>
+                  <div><dt>漲跌幅</dt><dd id="delta"></dd></div>
+                  <div><dt>累計量（張）</dt><dd id="volume"></dd></div>
+                </dl>
+                <div class="pressure">
+                  <div class="labels"><b id="bid"></b><span>五檔掛單量占比</span><b id="ask-lots"></b></div>
+                  <div class="bar" aria-hidden="true"><i></i></div>
+                  <div class="labels share"><b id="bid-share"></b><b id="ask-share"></b></div>
+                </div>
+                <table class="levels" aria-label="前三檔買賣價量，價格單位為元，數量單位為張">
+                  <thead><tr><th>買量</th><th>買價</th><th>賣價</th><th>賣量</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <a id="panel-result" href="assets/agent-dark.png" data-shot="agent" hidden>
+                <img src="assets/agent-dark.png" alt="星嶼科的工作區，K 線右邊已加入盤口強弱與成交面板" width="1504" height="856" loading="lazy">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>放大畫面</span>
+              </a>
+              <div class="decision">
+                <span id="panel-note" role="status">預覽合成資料</span>
+                <button type="button" class="action primary" id="approve-panel">建立並開啟</button>
+              </div>
+            </div>
+            <div id="layout-proposal" hidden>
+              <div class="console-row">
+                <b>工作區</b>
+                <div class="switcher" role="group" aria-label="比較版面變更">
+                  <button type="button" data-plan="before" aria-pressed="false">原版面</button>
+                  <button type="button" data-plan="after" aria-pressed="true">提案預覽</button>
+                </div>
+              </div>
+              <div class="layout-canvas">
+                <div class="mini-desk original-plan" hidden>
+                  <div><b>自選報價</b><span>星嶼科</span><span>雲瀾</span><span>映月電</span></div>
+                  <div>分 K 圖<svg viewBox="0 0 300 132" class="bars-chart" aria-hidden="true"></svg></div>
+                  <div>五檔報價</div>
+                  <div>分時走勢<svg viewBox="0 0 300 132" class="trend-chart" aria-hidden="true"></svg></div>
+                  <div>逐筆成交</div>
+                </div>
+                <div class="mini-desk new-plan">
+                  <div><strong>星嶼科</strong><span>SP01 · 分 K 圖</span><svg viewBox="0 0 300 132" class="bars-chart" aria-hidden="true"></svg></div>
+                  <div><strong>映月電</strong><span>SP03 · 分時走勢</span><svg viewBox="0 0 300 132" class="trend-chart" aria-hidden="true"></svg></div>
+                </div>
+                <div class="sequence"><span>自選順序</span><strong aria-live="polite"></strong></div>
+              </div>
+              <div class="decision">
+                <span id="layout-note" role="status">五張面板換成兩張圖</span>
+                <button type="button" class="action primary" id="approve-layout">套用提案</button>
+              </div>
+            </div>
+          </div>
+          <div class="fine-print">
+            <span>商品與行情皆為虛構，未連接 AI 模型。</span>
+            <a class="link" href="assets/proposal-dark.png" data-shot="proposal" id="inspect-proposal">看桌面版<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steamer" id="steamer" aria-labelledby="steamer-title">
+      <div class="wrap split">
+        <div class="signal-intro">
+          <h2 id="steamer-title">盤中，<span>條件到了就提醒</span></h2>
+          <p class="intro">打開工作台的「<strong>Steamer</strong>」頁籤，就能設定盤中提醒。選一檔股票，把想等的條件存成一張卡。符合時會跳出通知，點開看完就能封存。</p>
+          <blockquote class="signal-example try-it">「到 100 元後，從高點回落 <b id="drop-example">2</b> 元就通知我。」</blockquote>
+          <p class="try-it signal-tip">試著換個回落金額，看看哪一筆成交會觸發。</p>
+          <div class="signal-links">
+            <a class="link" href="guide.html#rule">設定第一則提醒<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="assets/steamer-dark.png" data-shot="steamer" class="link">看通知匣<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+            <a class="link source-jump" href="#steamer-source">關於 Steamer<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="recording">
+          <div class="simple-preview">
+            <a href="assets/replay-dark.png" data-shot="replay"><img src="assets/replay-dark.png" width="1504" height="856" loading="lazy" alt="盤中時光機的逐筆回放畫面"></a>
+            <p>合成範例採用高點回落 2 元。最高成交價 105 元，門檻是 103 元。前一筆 104 元還沒觸發，下一筆 102 元才符合條件。</p>
+          </div>
+          <div class="terminal try-it">
+            <div class="console-title">
+              <svg class="icon" aria-hidden="true"><use href="#steamer-icon"/></svg>
+              <h3>盤中提醒 <span>高點回落金額</span></h3>
+              <span>合成行情</span>
+            </div>
+            <div class="console-row condition">
+              <b>100 元啟動，回落</b>
+              <div class="switcher" role="group" aria-label="設定高點回落金額">
+                <button type="button" data-drop="1" aria-pressed="false">1 元</button>
+                <button type="button" data-drop="2" aria-pressed="true">2 元</button>
+                <button type="button" data-drop="4" aria-pressed="false">4 元</button>
+              </div>
+            </div>
+            <div id="price-path" role="group" aria-label="選擇一筆成交，查看當時的訊號狀態">
+              <svg aria-hidden="true" viewBox="0 0 500 180" preserveAspectRatio="none">
+                <defs><linearGradient id="under-price" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity=".23"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient></defs>
+                <path class="guidelines" d="M0 30H500M0 70H500M0 110H500M0 150H500"/>
+                <path class="area" fill="url(#under-price)"/>
+                <path class="trace"/>
+                <path class="threshold"/>
+              </svg>
+              <div id="threshold-label"></div>
+              <div id="ticks"></div>
+            </div>
+            <div class="reading" role="status" aria-atomic="true">
+              <time id="moment"></time><b id="tick-price"></b><span id="reason"></span>
+            </div>
+            <div class="playback">
+              <button type="button" id="previous" aria-label="前一筆成交"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+              <button type="button" id="play"><svg class="icon" aria-hidden="true"><use href="#play-icon"/></svg><span>播放</span></button>
+              <button type="button" id="following" aria-label="下一筆成交"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+              <button type="button" id="jump"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>回觸發點</button>
+            </div>
+          </div>
+          <div class="fine-print">
+            <span>只發通知，不會自動下單。</span>
+            <a class="link" href="assets/replay-dark.png" data-shot="replay">看盤中時光機<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+          </div>
+        </div>
+        <div class="signal-inspect" id="replay">
+          <h2>盤後，<span>問 AI 為什麼</span></h2>
+          <p class="intro">先勾選錄製，就能逐筆回看成交與五檔。另行允許 AI 讀取後，還可以請它找出觸發前一筆，核對提醒的原因。</p>
+          <div class="try-it">
+            <button type="button" id="ask" aria-expanded="false" aria-controls="reply">
+              <svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span></span>
+              <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
+            </button>
+            <div id="reply" hidden>
+              <p id="analysis" aria-live="polite"></p>
+              <div class="reply-actions">
+                <button type="button" class="link" id="cue"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>回到觸發前一筆</button>
+                <button type="button" class="link" id="copy-question">
+                  <svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg><span>複製提問</span>
+                </button>
+              </div>
+              <div class="copy-fallback" hidden>
+                <label for="question-text">將這段範例貼到工作台的「AI → 解讀訊號」，再複製提示詞給 Agent。</label>
+                <textarea id="question-text" rows="4" readonly></textarea>
+              </div>
+              <p id="question-status" class="sr" role="status"></p>
+            </div>
+            <p class="model-note">依所選金額顯示範例解讀，未連接 AI 模型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap split">
+        <div class="guide">
+          <div class="demo-intro">
+            <h2 id="demo-title">試試第一筆<span>模擬委託</span></h2>
+            <p class="intro">點選五檔中的價格，再加一張，看看預估金額怎麼變。這裡只供預覽，不會送出委託。</p>
+          </div>
+          <ol class="steps" aria-label="桌面版操作步驟">
+            <li>
+              <h3>找股票，加到自選</h3>
+              <p>在交易台輸入代號開頭，或按 <span class="keys"><kbd>Ctrl</kbd> + <kbd>K</kbd></span> 搜尋股票名稱。點星號加入自選，按 <kbd>Enter</kbd> 切換商品。</p>
+              <a href="assets/search-dark.png" data-shot="search" class="link">看搜尋畫面<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+            </li>
+            <li>
+              <h3>點五檔報價，帶入價格</h3>
+              <p>點選買價或賣價，只會帶入價格。買賣方向可以另外選，再調整要委託的張數。</p>
+              <a href="assets/desk-dark.png" data-shot="desk" class="link">看整合看盤畫面<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+            </li>
+            <li>
+              <h3>預覽、核對，再決定</h3>
+              <p>核對股票、方向、價格和張數。按下確認後，到「委託」看進度，到「成交」查結果。</p>
+              <a href="assets/preview-dark.png" data-shot="preview" class="link">看桌面版預覽<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+            </li>
+          </ol>
+        </div>
+
+        <div class="trial-shell">
+          <noscript><a href="assets/desk-dark.png"><img src="assets/desk-dark.png" alt="交易台的五檔報價及模擬委託欄"></a><p>啟用瀏覽器的 JavaScript 即可操作點價示範。</p></noscript>
+          <div class="trial" id="trial" hidden>
+            <div class="trial-header">
+              <label class="stock"><span class="sr">選擇示範股票</span><select id="stock">
+                <option value="SP01">SP01　星嶼科</option>
+                <option value="SP02">SP02　雲瀾</option>
+                <option value="SP03">SP03　映月電</option>
+              </select></label>
+              <span class="simulated">虛構商品</span>
+            </div>
+            <div id="practice">
+              <table class="depth">
+                <caption>五檔報價<span>點選任一價格</span></caption>
+                <thead><tr><th>買量</th><th>買價</th><th>賣價</th><th>賣量</th></tr></thead>
+                <tbody id="depth"></tbody>
+              </table>
+              <div class="ticket">
+                <div class="sides" role="group" aria-label="委託方向">
+                  <button type="button" value="buy" aria-pressed="true">買進</button>
+                  <button type="button" value="sell" aria-pressed="false">賣出</button>
+                </div>
+                <div class="inputs">
+                  <p>限價 <strong id="price"></strong></p>
+                  <div class="size">
+                    <span>張數</span>
+                    <button id="decrease" aria-label="減少一張"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+                    <output id="quantity">1</output>
+                    <button id="increase" aria-label="增加一張"><svg class="icon" aria-hidden="true"><use href="#add"/></svg></button>
+                  </div>
+                </div>
+                <div class="amount">
+                  <span>預估金額<small>未含費稅</small></span>
+                  <output id="amount" aria-live="polite"></output>
+                </div>
+                <button class="action primary" id="preview">預覽買進<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+            <div class="receipt" id="receipt" hidden>
+              <h3 tabindex="-1" id="receipt-title">模擬委託預覽</h3>
+              <dl>
+                <div><dt>商品</dt><dd id="check-stock"></dd></div>
+                <div><dt>方向</dt><dd id="check-side"></dd></div>
+                <div><dt>限價</dt><dd id="check-price"></dd></div>
+                <div><dt>張數</dt><dd id="check-size"></dd></div>
+                <div><dt>預估金額（未含費稅）</dt><dd id="check-amount"></dd></div>
+              </dl>
+              <p>示範到此結束，這筆委託不會送出。想練習撮合、查詢成交，可以在桌面版選擇「離線模擬」。</p>
+              <div class="actions">
+                <button id="edit" class="action secondary">返回修改</button>
+                <button id="again" class="action primary">重新練習<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="caption">商品與報價皆為虛構，每張以 1,000 股計算。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="wrap split">
+        <div class="guide">
+          <h2 id="start-title">從<span>離線模擬</span>開始</h2>
+          <p class="intro">桌面版首次開啟可能需要連網準備幾分鐘。選「離線模擬」，就能用 20 檔合成行情練習，免登入，也不用先接 AI。</p>
+          <div class="actions setup-actions">
+            <a class="action primary" href="#windows-setup" data-windows><svg class="icon" aria-hidden="true"><use href="#windows"/></svg><span>Windows 啟動說明</span></a>
+            <a class="link" href="guide.html#open">圖文快速上手<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <dl class="modes">
+            <div>
+              <dt>離線模擬 <span>免登入</span></dt>
+              <dd>行情和撮合都在本機。可以暫停或加速行情，練習從選股到查成交的流程。</dd>
+            </div>
+            <div>
+              <dt>正式行情＋模擬</dt>
+              <dd>登入 SuperPy 並選帳，跟著正式行情練習。委託、成交和庫存都由本機模擬。</dd>
+            </div>
+            <div>
+              <dt>券商實單 <span class="warning">會送單</span></dt>
+              <dd>需明確同意、登入並核對證券帳號。當次所有視窗共用同一帳戶，委託與成交以券商回報為準。</dd>
+            </div>
+          </dl>
+          <p class="notice">本頁以離線模擬展示。此版正式帳戶連線與實單流程仍待實際驗證。</p>
+        </div>
+        <figure class="startup">
+          <a href="assets/start-dark.png" data-shot="start" aria-label="放大桌面版啟動畫面">
+            <img src="assets/start-dark.png" width="785" height="725" loading="lazy" alt="Super Powers 啟動視窗，預選離線模擬，底部可按開啟離線模擬">
+            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>放大畫面</span>
+          </a>
+          <figcaption class="caption">請在 Windows x64 將 ZIP 全部解壓縮，雙擊 <code>Start-Desktop.cmd</code>。首次準備可能需要網路。想用瀏覽器練習，可雙擊 <code>Start-Browser.cmd</code>。<br>
+            <a class="setup-link" href="#windows-help">啟動失敗？查看 Windows 疑難排解</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section questions" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="guide">
+          <h2 id="faq-title">常見問題</h2>
+          <a class="link" href="#agent">回到 AI 工作區<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="answers">
+          <details>
+            <summary>只想看看操作，需要安裝或登入嗎？</summary>
+            <p>本頁的股票名稱、代號和行情均為虛構。體驗 AI 提案、盤中提醒與點價預覽都免安裝、免登入。要練習撮合與查詢成交，請在 Windows 桌面版選「離線模擬」。只有使用正式行情或券商實單時才需要登入 SuperPy。</p>
+          </details>
+          <details id="connect">
+            <summary>怎麼把自己的 AI Agent 接上工作台？</summary>
+            <p>在目標視窗按右上角「AI MCP」（窄視窗為「AI」）。看到「MCP 已就緒」表示本機服務已啟動。核對視窗、行情來源、焦點及自選股，按「複製提示詞」，貼給同機能執行本機工具的 Agent。</p>
+            <p>讓視窗保持開啟，從同一入口查看 Agent 連入狀態或上次使用時間。若只找到示範資料，請改用完整提示詞中的本窗指令。這一頁的<a href="#agent">互動範例</a>只示範操作，不會連到你的工作台。</p>
+            <p>只想自己做面板，也可以從「面板庫」選「建立面板」，貼上面板規格。</p>
+          </details>
+          <details id="data-scope">
+            <summary>我想看全市場熱力圖，資料夠嗎？</summary>
+            <p>內建熱力圖只統計這組自選股。假設你選了 20 檔，顏色就來自這 20 檔中有資料的成分股，無法代表整個市場。</p>
+            <p>交給 AI 時，請它先核對 SuperPy 可提供的範圍、欄位和更新頻率。缺少全市場成分或權重時，應先說明缺口，等你決定是否改看自選股。</p>
+            <p><a class="link" href="guide.html#sectors">看圖解辨識統計範圍<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+          </details>
+          <details>
+            <summary>AI 做好面板後，會直接改掉我的畫面嗎？</summary>
+            <p>預設只送預覽。要立刻看到新面板，可在原視窗按「建立並開啟」。也可以在複製提示詞時先授權一次，讓 Agent 在 5 分鐘內於本窗新增並開啟一張顯示面板。原有面板與自選順序會保留，可復原版面。</p>
+            <p>調整一張圖的指標、儲存並啟用一批提醒，各有自己的單次授權。沒有授權就先看預覽。直接啟用的提醒不錄製行情。以上授權都不含讀取回放、登入或下單。</p>
+          </details>
+          <details id="steamer-source">
+            <summary>Steamer 是什麼？需要另外安裝嗎？</summary>
+            <p>Steamer 是 Super Powers 的盤中提醒頁籤，不用另外安裝。選好股票，設定到價、累計成交量、漲跌幅或高點回落等條件。工作台開著時，符合條件就通知你，不會送出委託。</p>
+            <p class="source-links"><a href="guide.html#cards">比較六種提醒條件</a><a href="#steamer">試試高點回落提醒</a></p>
+            <h3>開源致謝</h3>
+            <p><a href="https://github.com/phenomenoner/steamer-card-engine" target="_blank" rel="noopener noreferrer">phenomenoner/steamer-card-engine</a> 是台股日內策略的開源工具。它把規則整理成「策略卡」，每張卡都寫明要看哪些資料、什麼時候觸發，以及觸發後要做什麼。</p>
+            <p>Super Powers 隨附該專案的條件判斷程式，選用六種條件做盤中提醒。通知匣、封存和逐筆回放由 Super Powers 提供。</p>
+            <p class="source-links"><a href="https://github.com/phenomenoner/steamer-card-engine/blob/main/docs/CARD_SPEC.md" target="_blank" rel="noopener noreferrer">策略卡設計</a><a href="https://github.com/phenomenoner/steamer-card-engine/blob/29a23053c2295ac89d08a6fcb23035db0447e61f/src/steamer_card_engine/standard_cards.py" target="_blank" rel="noopener noreferrer">本版採用的程式碼</a><a href="https://github.com/phenomenoner/steamer-card-engine/blob/29a23053c2295ac89d08a6fcb23035db0447e61f/LICENSE" target="_blank" rel="noopener noreferrer">元件的 MIT 授權</a></p>
+          </details>
+          <details>
+            <summary>盤後怎麼請 AI 解釋提醒的原因？</summary>
+            <p>建卡時勾選錄製，並另行允許本機 MCP 讀取。觸發後，在「盤中時光機」按「複製 AI 提問」，貼給同機的 Agent。它可以讀取已儲存的片段、核對這次觸發條件，並把回放位置送到相符的工作區。</p>
+            <p>回到工作台按「AI → 開啟回放」，再按播放。回放提示會保留 10 分鐘。只要片段還在，之後仍可從盤中時光機查閱。</p>
+          </details>
+          <details id="windows-setup">
+            <summary>Windows 桌面版需要哪些環境？</summary>
+            <p>在 Windows x64 電腦將完整專案解壓縮到可寫入的本機資料夾。雙擊 <code>Start-Desktop.cmd</code>，程式會檢查 Python 3.13、SuperPy、.NET 8 和 WebView2，並自動準備缺少的元件。第一次準備可能需要網路，可中途取消，遇到問題也能重試。請保留完整資料夾，單獨複製執行檔無法啟動。</p>
+            <p>只想在瀏覽器練習離線操作，也可以雙擊 <code>Start-Browser.cmd</code>，程式會自動檢查並準備 Python 環境。</p>
+          </details>
+          <details id="windows-help">
+            <summary>啟動時出現「未經數位簽署」或「已停用指令碼」，怎麼辦？</summary>
+            <p>桌面版和瀏覽器版都會用 PowerShell 準備環境。請先確認下載來源可信，再依錯誤訊息處理。公司或學校管理的電腦請洽資訊人員。</p>
+            <p>確認 ZIP 已完整解壓縮，並保留錯誤畫面。若是裝置原則或數位簽章要求阻擋，請維持原本的安全性設定，向管理員確認允許的版本與安裝方式。</p>
+          </details>
+          <details>
+            <summary>工作台會調整電腦的時間嗎？</summary>
+            <p>不會。使用正式行情時，核對證券帳號後工作台會自動向多個時間伺服器校時。點一下底部的校時狀態，可查看來源數、上次成功時間與校正秒數。無法取得有效校時結果時，工作台會暫時沿用上次結果，過期後採用電腦時間。離線模擬不會連線校時。</p>
+          </details>
+          <details>
+            <summary>搜尋得到的股票和 ETF 都能下單嗎？</summary>
+            <p>網站上的 SP 代號只供展示。工作台可對普通股和支援的台幣 ETF 開啟整張閃電下單。交易台和閃電窗都能選現股、先賣、融資與融券。實際能否委託仍依帳號權限與商品資格而定。外幣加掛 ETF、ETN 及權證沒有下單入口。</p>
+          </details>
+          <details id="watch-groups">
+            <summary>自選股可以分組嗎？切換後還會收到行情嗎？</summary>
+            <p>按「自選股」或組名旁的箭頭，選「新增群組」並取名。也可以從現有清單複製再修改。每個視窗會記住自己的群組與最後開啟的清單。</p>
+            <p>所有組別都會訂閱行情，同一檔在不同組或不同視窗只訂一次。點上方的行情來源，可檢查各條連線、收到逐筆和五檔的檔數，以及正在等候名額的商品。</p>
+          </details>
+          <details id="backfill">
+            <summary>盤中才加入自選股，看得到早上的走勢嗎？</summary>
+            <p>使用正式行情時，新增商品會先查快照。開啟圖表後，工作台會依權限取回當天的分 K，並從「今日」選單提供最多三個先前交易日。歷史資料只供查看。</p>
+            <p>沒有新成交時，五檔和成交保留最後收到的數字。K 線照時間往前走，沿用上次成交價畫平線，成交量為零。已知斷線缺口會留白。新單與改價仍需近期有效的行情。</p>
+          </details>
+          <details id="groups">
+            <summary>怎麼讓幾個視窗一起換股？</summary>
+            <p>進入「工作區」，在範本中選「三股連動」。選 B 組，再點自選股，所有視窗的 B 組都會切換。A、C 組、固定面板和交易台的委託欄位會保留。</p>
+            <p>按 <kbd>Ctrl</kbd> + <kbd>N</kbd> 可在前方開啟新視窗。按 <kbd>F6</kbd> 查看、切換視窗，也可以在清單底部選「固定導覽列」。</p>
+          </details>
+          <details id="reduce">
+            <summary>在價格梯上按右鍵，會刪掉整筆單嗎？</summary>
+            <p>右鍵會依小窗上方的張數，從所選交易類別中同側、同價位最新掛入的委託開始刪減。例如這一格還掛著 4 張，張數設為 3，刪減後就剩 1 張。要撤掉某一筆的全部餘量，請用明細的「刪單」。</p>
+            <p>閃電下單預設逐筆確認。若在券商實單模式另開啟「免確認」，掛單、改價、刪減與刪單都會直接送往券商。</p>
+          </details>
+          <details>
+            <summary>盤中提醒觸發後會自動下單嗎？</summary>
+            <p>不會。這六種條件卡都只發通知。設定單次提醒時勾選錄製，觸發後就能開啟「盤中時光機」，用左右鍵逐筆看成交與五檔。「到價重複提醒」只保留通知，無法錄製。</p>
+            <p>手動設定單次提醒時，合成行情預設勾選錄製，正式行情需要自行開啟。只勾選錄製時，片段保留在本機供你回放。另行勾選允許 MCP 讀取，Agent 才能透過工作台取得這次建卡的片段。若使用外部模型，請先確認自己的 Agent 如何處理這些資料。</p>
+          </details>
+          <details>
+            <summary>如何從離線模擬切換到正式行情？</summary>
+            <p>先安全退出所有桌面視窗，再重新開啟程式選擇模式。執行中再次開啟只會新增共用視窗。若想接收正式行情並繼續練習，請選「正式行情＋模擬」。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top" aria-label="Super Powers feat. SuperPy 回到頁首">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span><img src="assets/wordmark.svg" alt="Super Powers" width="381" height="30"><i>feat. SuperPy</i></span>
+      </a>
+      <p>本頁股票名稱、代號與行情均為虛構，僅供操作示範。</p>
+      <a href="#top">回到頂端<svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title">工作台畫面</h2>
+      <a href="assets/desk-dark.png" id="original" target="_blank" rel="noopener">開啟原圖<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
+      <button aria-label="關閉放大畫面" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="enlarged">
+      <button id="magnify" aria-label="以原尺寸查看細節" aria-pressed="false"><img src="assets/desk-dark.png" alt=""></button>
+    </div>
+    <p></p>
+  </dialog>
+</body>
+</html>

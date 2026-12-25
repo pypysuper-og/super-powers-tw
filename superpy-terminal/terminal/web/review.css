@@ -1,0 +1,643 @@
+/* Compact ticket launcher, relative returns and archived signal viewer. */
+#flashOpen,
+#timeMachine {
+  background: var(--sel);
+  color: var(--accent);
+  font-size: 12px;
+  gap: 4px;
+  padding: 5px 7px;
+}
+#flashOpen svg,
+#timeMachine svg {
+  width: 14px;
+  height: 14px;
+}
+/* Only the paint is cut. The entire rectangular button must accept clicks. */
+#right #flashOpen {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 12px;
+  gap: 5px;
+  background: transparent;
+  color: var(--on-accent);
+  font-weight: 700;
+  border-radius: 0;
+}
+#flashOpen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand);
+  clip-path: var(--cut);
+  pointer-events: none;
+}
+#flashOpen:hover:not(:disabled)::before { background: var(--accent-hover); }
+#flashOpen:focus-visible { outline: 2px solid var(--on-accent); outline-offset: -4px; }
+#timeMachine { box-shadow: inset 0 -2px var(--brand); font-weight: 650; }
+.ticket .panelHead {
+  padding-inline: 10px;
+  gap: 5px;
+}
+.ticket {
+  container-type: inline-size;
+}
+@container (max-width:280px) {
+  .ticket h2 #ticketSymbol {
+    display: none;
+  }
+  #right #flashOpen {
+    padding-inline: 5px;
+  }
+  #flashOpen svg {
+    display: none;
+  }
+}
+.alertRows {
+  max-height: 42vh;
+  overflow: auto;
+}
+.alertRows th {
+  text-align: left;
+}
+#alertError {
+  color: var(--red);
+}
+.recordOption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soft);
+  font-size: 12px;
+  margin: 12px 0 6px;
+}
+.recordOption input,
+#pickStocks input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+#timeMachine {
+  margin-left: auto;
+}
+#timeMachine + span {
+  margin-left: 4px;
+}
+[data-replay] {
+  color: var(--accent);
+}
+.pickerHead,
+.recordHead,
+.recordFoot,
+.playControls,
+.clipFilters,
+.relativeBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pickerHead b,
+.recordHead > :first-child {
+  margin-right: auto;
+}
+.pickerHead button,
+.recordHead button,
+.recordFoot button,
+#moreClips,
+.playControls button,
+.relativeBar button {
+  background: var(--field);
+  border: 1px solid var(--edge);
+  border-radius: var(--corners);
+  color: var(--soft);
+  font-size: 12px;
+}
+#pickStocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-height: 42vh;
+  overflow: auto;
+}
+#pickStocks label {
+  padding: 8px;
+  background: var(--base);
+  border: 1px solid var(--edge);
+  border-radius: var(--corners);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#pickStocks label:has(input:checked) { box-shadow: inset 3px 0 var(--brand); }
+#pickStocks label span {
+  font: 600 14px var(--numbers);
+}
+#pickStocks label:has(:checked) {
+  background: var(--sel);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+#pickerError {
+  color: var(--gold);
+  font-size: 13px;
+}
+#pickerError:empty {
+  display: none;
+}
+.copies {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.copies select {
+  padding: 3px 5px;
+  margin-left: 4px;
+}
+#flashPicker #pickStocks {
+  max-height: 32dvh;
+}
+
+.relativePanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 191px;
+  container-type: inline-size;
+}
+.relativeBar {
+  padding: 7px 11px 0;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.relativeBar label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.relativeBar input {
+  width: 130px;
+  padding: 3px 4px;
+  font: 13px var(--numbers);
+  height: 27px;
+}
+.relativeBar button {
+  padding: 4px 8px;
+}
+.alignedTime {
+  margin-left: auto;
+}
+.strengthPlot {
+  flex: 1;
+  min-height: 76px;
+  position: relative;
+}
+.strengthPlot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.strengthPlot .empty {
+  position: absolute;
+  inset: 0;
+  background: var(--panel);
+  text-align: center;
+  align-content: center;
+  padding: 8px;
+  font-size: 12px;
+}
+.strengthPlot i {
+  position: absolute;
+  top: 7px;
+  bottom: 20px;
+  border-left: 1px dashed var(--soft);
+  pointer-events: none;
+}
+.strengthLegend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+}
+.strengthLegend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.strengthLegend b,
+.strengthLegend strong {
+  color: var(--group);
+}
+.strengthLegend b {
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: var(--corners);
+  background: color-mix(in srgb, var(--group) 15%, transparent);
+}
+.strengthLegend em {
+  font-style: normal;
+}
+.strengthLegend strong {
+  font: 600 13px var(--numbers);
+}
+.strengthNote {
+  color: var(--muted);
+  padding: 0 12px 7px;
+  font-size: 11px;
+}
+@container (max-width:560px) {
+  .strengthLegend em {
+    display: none;
+  }
+  .strengthLegend {
+    gap: 6px;
+  }
+  .strengthLegend span {
+    font-size: 11px;
+  }
+  .strengthLegend strong {
+    font-size: 12px;
+  }
+  .alignedTime {
+    font-size: 11px;
+  }
+}
+@container (max-width:399px) {
+  .relativeBar,
+  .strengthLegend {
+    padding-inline: 6px;
+  }
+  .relativeBar {
+    gap: 3px;
+  }
+  .relativeBar button {
+    padding-inline: 5px;
+  }
+  .relativeBar input {
+    width: 126px;
+  }
+  .alignedTime {
+    margin-left: 2px;
+  }
+  .strengthLegend {
+    gap: 4px;
+  }
+  .relativePanel {
+    min-height: 238px;
+  }
+  .strengthLegend b {
+    padding-inline: 3px;
+  }
+}
+
+dialog.wide:has(#tapeReplay) {
+  width: min(742px, 96vw);
+}
+dialog:has(#tapeReplay) #body,
+dialog:has(#replayIndex) #body {
+  padding-top: 2px;
+}
+.recordHead {
+  min-height: 36px;
+  background: var(--label);
+  padding-inline: 10px;
+  border-left: 3px solid var(--brand);
+}
+.recordHead strong {
+  font-size: 18px;
+}
+.recordHead button {
+  padding: 5px 8px;
+}
+.recordMeta,
+.recordFoot {
+  font-size: 12px;
+  color: var(--muted);
+}
+.recordMeta {
+  margin: 3px 0 10px;
+}
+.recordFoot {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.clipFilters {
+  margin: 10px 0 12px;
+}
+.clipFilters > * {
+  font-size: 13px;
+  min-width: 0;
+  flex: 1;
+}
+.clipFilters input:first-child {
+  flex: 0.65;
+}
+#clipList {
+  max-height: 50dvh;
+  overflow-y: auto;
+}
+#clipList button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1fr 18px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 10px 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#clipList button span {
+  display: grid;
+  gap: 2px;
+}
+#clipList button span:nth-child(3) {
+  text-align: right;
+  padding-right: 6px;
+}
+#clipList button b {
+  font-size: 14px;
+  color: var(--ink);
+}
+#clipList button svg {
+  color: var(--accent);
+}
+#moreClips {
+  margin-top: 6px;
+  width: 100%;
+}
+.decision {
+  padding: 9px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--corners);
+  background: var(--sel);
+  font-size: 14px;
+  color: var(--ink);
+}
+.decision span {
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 14px;
+}
+.replayStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 0;
+}
+.replayStats > div {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  text-align: center;
+}
+.replayStats small,
+.recordLevel small,
+.clipFacts span {
+  color: var(--muted);
+}
+.replayStats small {
+  font-size: 12px;
+}
+.replayStats strong {
+  font-size: 17px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+#replayChart {
+  position: relative;
+  height: clamp(74px, 13vh, 135px);
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--corners);
+  cursor: crosshair;
+  overflow: hidden;
+}
+#replayChart svg {
+  width: 100%;
+  height: 100%;
+}
+#replayGuide {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--muted);
+}
+#replayPoint {
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  width: 9px;
+  height: 9px;
+  border: 2px solid #eeffff;
+  transform: translate(-50%, -50%);
+}
+.triggerFlag {
+  position: absolute;
+  top: 1px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--warning);
+  border-radius: 3px;
+  padding: 0 5px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+#scrub {
+  padding: 0;
+  margin: 1px 0 5px;
+  width: 100%;
+  accent-color: var(--accent);
+  background: none;
+  border: none;
+  height: 16px;
+  display: block;
+}
+.playControls {
+  gap: 5px;
+}
+.playControls button,
+.playControls select {
+  height: 30px;
+  padding: 4px 9px;
+}
+#prevStep,
+#nextStep {
+  font: 24px/1 var(--numbers);
+  padding: 1px 10px 4px;
+}
+#playClip {
+  background: #255393;
+  color: white;
+  padding: 0 11px;
+}
+#atTrigger {
+  color: var(--gold);
+}
+#clipSpeed {
+  font-size: 12px;
+  padding-inline: 5px;
+}
+#stepIndex {
+  color: var(--muted);
+  margin-left: auto;
+  font: 12px var(--numbers);
+  white-space: nowrap;
+}
+.replayBottom {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 12px;
+  margin: 12px 0 10px;
+}
+.replayBottom > section {
+  border-radius: var(--corners);
+  background: var(--base);
+  padding: 9px 12px;
+}
+#body #tapeReplay h3 {
+  font-size: 13px;
+  margin: 0 0 5px;
+  color: var(--soft);
+}
+.recordLevel {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.3fr 1fr;
+  text-align: right;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.recordLevel > *:nth-child(2) {
+  background: var(--shade-buy);
+  padding-right: 5px;
+}
+.recordLevel > *:nth-child(3) {
+  background: var(--shade-sell);
+  padding-left: 5px;
+  text-align: left;
+}
+.recordLevel > *:last-child {
+  text-align: left;
+}
+.recordLevel small {
+  font-size: 11px;
+}
+.clipFacts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px;
+  font-size: 13px;
+  margin-top: 9px;
+}
+.clipFacts b {
+  text-align: right;
+  font-weight: 500;
+}
+#recordBook .empty {
+  min-height: 102px;
+}
+#outcome {
+  border-block: 1px solid var(--line);
+}
+#outcome strong {
+  font-size: 15px;
+}
+#tapeReplay #agentPrompt {
+  width: 100%;
+  height: 80px;
+  padding: 6px;
+  margin-top: 6px;
+  background: var(--field);
+  color: var(--ink);
+}
+#replayCopyHint:not(:empty) {
+  color: var(--accent);
+  font-size: 13px;
+  padding-top: 6px;
+}
+@media (max-width: 580px) {
+  .replayBottom {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .replayStats small {
+    font-size: 11px;
+  }
+  .replayStats strong,
+  #outcome strong {
+    font-size: 13px;
+  }
+  dialog:has(#tapeReplay) #body,
+  dialog:has(#replayIndex) #body {
+    padding-inline: 10px;
+  }
+  .recordHead {
+    font-size: 12px;
+  }
+  .recordHead strong {
+    font-size: 15px;
+  }
+  .recordHead button {
+    padding: 5px;
+  }
+  #stepIndex {
+    font-size: 11px;
+  }
+  .playControls {
+    gap: 3px;
+  }
+  .playControls button,
+  .playControls select,
+  #playClip,
+  #prevStep,
+  #nextStep {
+    padding-inline: 6px;
+  }
+  .clipFilters {
+    flex-wrap: wrap;
+  }
+  .clipFilters input,
+  .clipFilters select {
+    font-size: 12px;
+    padding: 5px 3px;
+    flex-basis: 100px;
+    flex-grow: 1;
+  }
+  .clipFilters input:first-child {
+    flex-basis: 72px;
+  }
+  #clipList button {
+    font-size: 11px;
+    grid-template-columns: 1fr 1.6fr 1fr 16px;
+    gap: 3px;
+  }
+  #clipList button b {
+    font-size: 12px;
+  }
+  #pickStocks label {
+    font-size: 12px;
+    gap: 5px;
+    padding: 6px 4px;
+  }
+  #pickStocks label span {
+    font-size: 12px;
+  }
+}
