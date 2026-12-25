@@ -76,8 +76,8 @@
 #card-list { margin:1.25rem 0; }
 #card-list > div { border-inline-start:2px solid var(--border); padding-inline-start:1em; }
 #card-list dt { font-weight:700; margin-bottom:.3em; }
-#cardHelp, .card-links a { color:var(--link); text-decoration:underline; text-underline-offset:.22em; }
-#cardHelp { white-space:nowrap; }
+#modeHelp, #cardHelp, .card-links a { color:var(--link); text-decoration:underline; text-underline-offset:.22em; }
+#modeHelp, #cardHelp { white-space:nowrap; }
 .card-links { display:flex; flex-wrap:wrap; gap:.6em 1.35em; overflow-wrap:anywhere; }
 .guide-foot { border-top:1px solid var(--line); background:var(--base); font-size:.88rem; color:var(--muted); }
 .guide-foot .wrap { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:23px 0; }
