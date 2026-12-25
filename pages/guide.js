@@ -17,7 +17,9 @@
   byId('card-intro').textContent = rule.cardIntro
   byId('card-note').textContent = rule.replayNote
   // Clicking a link to the current fragment does not fire hashchange.
-  byId('cardHelp').addEventListener('click', () => { byId('cards').open = true })
+  for (const link of document.querySelectorAll('.slide figcaption a[href^="#"]')) {
+    link.addEventListener('click', () => { byId(link.hash.slice(1)).open = true })
+  }
   for (const [id, name, example] of rule.cards) {
     const item = node('div', '')
     item.append(node('dt', id + '　' + name), node('dd', example))
@@ -113,6 +115,8 @@
     byId('lead').textContent = lesson.lead
     download.hidden = lesson.key !== 'open' || step !== 0
     byId('tip').textContent = lesson.tip
+    const modeHelp = byId('modeHelp')
+    if (modeHelp) modeHelp.hidden = lesson.key !== 'open'
     byId('cardHelp').hidden = !['rule','inbox','replay'].includes(lesson.key)
     buttons.forEach((btn, i) => {
       const [name, copy] = lesson.steps[i]

@@ -9,15 +9,15 @@
 
 **Super Powers 是一套可以自己排版的 Windows 台股看盤工作台。** 點一下自選股，K 線、指標和五檔跟著換股。想等股價從高點回落？設一則盤中提醒，等通知跳出，再回頭看觸發前後的每一筆成交。
 
-用滑鼠就能開始，也可以請自己的 AI Agent 幫你排版、調指標、設定提醒。內建 **20 檔合成行情**，不用登入券商，也不用先接 AI。
+你可以用滑鼠排版、調指標和設定提醒，也能請自己的 AI Agent 幫忙。行情可以來自 SuperPy，或使用內建的 **20 檔合成行情**。
 
 ## 三步開始
 
 1. **[下載 Windows 版（ZIP）](https://github.com/pypysuper-og/super-powers-tw/releases/latest/download/Super-Powers-Windows.zip)**，將整份 ZIP 解壓縮到可寫入的本機資料夾。首次啟動可能需要連網準備幾分鐘。
-2. 雙擊 **`Start-Desktop.cmd`**，選「離線模擬」，按「開啟離線模擬」。想在瀏覽器練習，也可以雙擊 `Start-Browser.cmd`。
-3. 到 **工作區 → 面板庫**，按「布林通道與 RSI」旁的 **＋**。點另一檔自選股，看看 K 線和指標怎麼一起切換。
+2. 雙擊 **`Start-Desktop.cmd`**，選擇「離線模擬」、「正式行情＋模擬」或「券商實單」。[比較三種模式](#選擇使用模式)
+3. 你可以在「交易台」搜尋股票，點星號加入自選股。也可以到「工作區 → 面板庫」加入圖表，或在「Steamer」設定盤中提醒。
 
-[跟著圖解操作](https://pypysuper-og.github.io/super-powers-tw/guide.html#open)　·　[先在網頁體驗 AI 排版](https://pypysuper-og.github.io/super-powers-tw/#agent)　·　[閱讀 GitHub 版教學](docs/quick-start.md)
+[跟著圖解操作](https://pypysuper-og.github.io/super-powers-tw/guide.html#open)　·　[在網頁體驗 AI 排版](https://pypysuper-og.github.io/super-powers-tw/#agent)　·　[閱讀 GitHub 版教學](docs/quick-start.md)
 
 ## 把常看的圖排在一起
 
@@ -62,10 +62,12 @@
 | 模式 | 行情 | 委託去向 |
 | --- | --- | --- |
 | 離線模擬 | 本機合成，免登入 | 本機模擬 |
-| 正式行情＋模擬 | 登入 KGI SuperPy 後依權限取得 | 本機模擬 |
-| 券商實單 | 登入、同意並核對帳號 | **送往券商，可能真實成交** |
+| 正式行情＋模擬 | 登入 SuperPy，依帳號權限取得正式行情 | 本機模擬 |
+| 券商實單 | 登入 SuperPy，依帳號權限取得正式行情 | **送往券商，可能真實成交** |
 
-上圖中的商品、代號和行情皆為示範。模擬撮合不計費稅、排隊順位或實際成交延遲。本版已驗證離線流程，尚未以正式帳號驗證實單。請從離線模擬開始。
+使用正式行情時，請依畫面提示確認同意事項、登入並核對證券帳號。若想在瀏覽器看合成行情，可雙擊 `Start-Browser.cmd`，免登入。
+
+上圖中的商品、代號和行情皆為示範。模擬撮合不計費稅、排隊順位或實際成交延遲。本版已驗證離線流程，尚未以正式帳號驗證行情連線或實單。
 
 ## 安裝與資料
 

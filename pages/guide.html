@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>圖文快速上手｜Super Powers · feat. SuperPy</title>
-  <meta name="description" content="跟著實際畫面，從開啟離線模擬到加入布林通道、設定盤中提醒、回放和交給 AI。每一個步驟都標出可以按的位置。">
+  <meta name="description" content="比較三種啟動模式，依需求選看加入面板、調整指標、設定盤中提醒或 AI 協作的圖解。每一步都標出操作位置。">
   <meta name="theme-color" content="#070a0f">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <script>
@@ -66,7 +66,7 @@
       <div id="topics"></div>
       <label class="picker">選擇主題<select id="topicChoice"></select></label>
     </nav>
-    <noscript>請在瀏覽器開啟 JavaScript 以切換圖解。第一次請將 ZIP 全部解壓縮，雙擊 Start-Desktop.cmd，選「離線模擬」。</noscript>
+    <noscript>請在瀏覽器開啟 JavaScript 以切換圖解。將 ZIP 完整解壓縮，雙擊 Start-Desktop.cmd，依需求選擇啟動模式。</noscript>
     <article id="lesson" aria-labelledby="lessonTitle">
       <section class="instructions">
         <div class="count" id="position"></div>
@@ -81,6 +81,7 @@
         </button>
         <figcaption>
           <span id="tip"></span>
+          <a id="modeHelp" href="#modes" hidden>比較三種模式</a>
           <a id="cardHelp" href="#cards" hidden>比較六種提醒條件</a>
         </figcaption>
       </figure>
@@ -101,8 +102,8 @@
     <details id="modes">
       <summary>三種啟動模式有什麼差別？</summary>
       <dl>
-        <div><dt>離線模擬</dt><dd>免登入。行情、委託與撮合都在本機模擬。第一次使用請選這個模式。</dd></div>
-        <div><dt>正式行情＋模擬</dt><dd>登入 SuperPy，依權限取得行情。練習的委託只在本機處理。</dd></div>
+        <div><dt>離線模擬</dt><dd>免登入。使用 20 檔合成行情，委託與撮合都在本機模擬。</dd></div>
+        <div><dt>正式行情＋模擬</dt><dd>登入 SuperPy 並核對帳號，依權限取得正式行情。委託與撮合都在本機模擬。</dd></div>
         <div><dt>券商實單</dt><dd>完成同意、登入和帳號核對後，委託會送到券商，可能真實成交。本版僅驗證離線操作。</dd></div>
       </dl>
     </details>

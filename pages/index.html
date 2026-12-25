@@ -451,7 +451,7 @@
                 <div><dt>張數</dt><dd id="check-size"></dd></div>
                 <div><dt>預估金額（未含費稅）</dt><dd id="check-amount"></dd></div>
               </dl>
-              <p>示範到此結束，這筆委託不會送出。想練習撮合、查詢成交，可以在桌面版選擇「離線模擬」。</p>
+              <p>示範到此結束，這筆委託不會送出。桌面版的「離線模擬」和「正式行情＋模擬」都能練習撮合與查詢成交。</p>
               <div class="actions">
                 <button id="edit" class="action secondary">返回修改</button>
                 <button id="again" class="action primary">重新練習<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
@@ -466,8 +466,8 @@
     <section class="section start" id="start" aria-labelledby="start-title">
       <div class="wrap split">
         <div class="guide">
-          <h2 id="start-title">從<span>離線模擬</span>開始</h2>
-          <p class="intro">桌面版首次開啟可能需要連網準備幾分鐘。選「離線模擬」，就能用 20 檔合成行情練習，免登入，也不用先接 AI。</p>
+          <h2 id="start-title">選擇<span>使用模式</span></h2>
+          <p class="intro">桌面版提供三種模式，差別在於行情從哪裡來、委託送到哪裡。進入工作台後，可以加入自選股、安排圖表，或設定盤中提醒。</p>
           <div class="actions setup-actions">
             <a class="action primary" href="#windows-setup" data-windows><svg class="icon" aria-hidden="true"><use href="#windows"/></svg><span>Windows 啟動說明</span></a>
             <a class="link" href="guide.html#open">圖文快速上手<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -475,25 +475,25 @@
           <dl class="modes">
             <div>
               <dt>離線模擬 <span>免登入</span></dt>
-              <dd>行情和撮合都在本機。可以暫停或加速行情，練習從選股到查成交的流程。</dd>
+              <dd>使用 20 檔合成行情，委託和撮合都在本機。行情可以暫停或加速。</dd>
             </div>
             <div>
               <dt>正式行情＋模擬</dt>
-              <dd>登入 SuperPy 並選帳，跟著正式行情練習。委託、成交和庫存都由本機模擬。</dd>
+              <dd>登入 SuperPy 並核對帳號，依權限取得正式行情。委託、成交和庫存都由本機模擬。</dd>
             </div>
             <div>
               <dt>券商實單 <span class="warning">會送單</span></dt>
-              <dd>需明確同意、登入並核對證券帳號。當次所有視窗共用同一帳戶，委託與成交以券商回報為準。</dd>
+              <dd>確認同意事項、登入 SuperPy 並核對證券帳號後，委託會送往券商，可能真實成交。當次所有視窗共用同一帳戶。</dd>
             </div>
           </dl>
-          <p class="notice">本頁以離線模擬展示。此版正式帳戶連線與實單流程仍待實際驗證。</p>
+          <p class="notice">圖中以離線模擬為例。此版正式帳戶連線與實單流程仍待實際驗證。</p>
         </div>
         <figure class="startup">
           <a href="assets/start-dark.png" data-shot="start" aria-label="放大桌面版啟動畫面">
-            <img src="assets/start-dark.png" width="785" height="725" loading="lazy" alt="Super Powers 啟動視窗，預選離線模擬，底部可按開啟離線模擬">
+            <img src="assets/start-dark.png" width="785" height="725" loading="lazy" alt="Super Powers 啟動視窗，上方可選離線模擬、正式行情＋模擬或券商實單">
             <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>放大畫面</span>
           </a>
-          <figcaption class="caption">請在 Windows x64 將 ZIP 全部解壓縮，雙擊 <code>Start-Desktop.cmd</code>。首次準備可能需要網路。想用瀏覽器練習，可雙擊 <code>Start-Browser.cmd</code>。<br>
+          <figcaption class="caption">在 Windows x64 將 ZIP 完整解壓縮，雙擊 <code>Start-Desktop.cmd</code> 選擇模式。首次啟動可能需要連網準備幾分鐘。<code>Start-Browser.cmd</code> 則直接在瀏覽器開啟合成行情。<br>
             <a class="setup-link" href="#windows-help">啟動失敗？查看 Windows 疑難排解</a>
           </figcaption>
         </figure>
@@ -509,7 +509,7 @@
         <div class="answers">
           <details>
             <summary>只想看看操作，需要安裝或登入嗎？</summary>
-            <p>本頁的股票名稱、代號和行情均為虛構。體驗 AI 提案、盤中提醒與點價預覽都免安裝、免登入。要練習撮合與查詢成交，請在 Windows 桌面版選「離線模擬」。只有使用正式行情或券商實單時才需要登入 SuperPy。</p>
+            <p>本頁的股票名稱、代號和行情均為虛構。體驗 AI 提案、盤中提醒與點價預覽都免安裝、免登入。Windows 桌面版的「離線模擬」也免登入。「正式行情＋模擬」和「券商實單」需要登入 SuperPy。</p>
           </details>
           <details id="connect">
             <summary>怎麼把自己的 AI Agent 接上工作台？</summary>
@@ -586,8 +586,8 @@
             <p>手動設定單次提醒時，合成行情預設勾選錄製，正式行情需要自行開啟。只勾選錄製時，片段保留在本機供你回放。另行勾選允許 MCP 讀取，Agent 才能透過工作台取得這次建卡的片段。若使用外部模型，請先確認自己的 Agent 如何處理這些資料。</p>
           </details>
           <details>
-            <summary>如何從離線模擬切換到正式行情？</summary>
-            <p>先安全退出所有桌面視窗，再重新開啟程式選擇模式。執行中再次開啟只會新增共用視窗。若想接收正式行情並繼續練習，請選「正式行情＋模擬」。</p>
+            <summary>如何切換使用模式？</summary>
+            <p>同一次啟動的所有桌面視窗共用相同模式。要切換模式，請安全退出所有視窗，重新開啟程式後再選擇。</p>
           </details>
         </div>
       </div>
