@@ -261,7 +261,7 @@ $('.mast-inner').addEventListener('focusout', e => {
   if (e.relatedTarget && !$('.mast-inner').contains(e.relatedTarget)) menu(false)
 })
 
-const navLinks = $$('#links a')
+const navLinks = $$('#links a[href^="#"]')
 const sections = navLinks.map(link => $(link.hash))
 let lastSection = -1
 function markCurrentSection() {
