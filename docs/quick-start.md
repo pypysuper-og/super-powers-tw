@@ -10,7 +10,7 @@ Windows 版附有 **圖文快速上手.html**。用瀏覽器開啟，就能切�
 
 **先用離線模擬看盤**　不必先申請帳號。用合成行情把介面摸熟，再決定要不要接正式行情。
 
-1. **解壓縮後選「離線模擬」**　將 Super-Powers-Windows.zip 完整解壓縮，雙擊 Start-Desktop.cmd。第一次可能要連網準備幾分鐘。看到啟動畫面後，選「離線模擬」。
+1. **解壓縮後選「離線模擬」**　[下載 Windows 版（ZIP）](https://github.com/pypysuper-og/super-powers-tw/releases/latest/download/Super-Powers-Windows.zip) 並完整解壓縮，雙擊 Start-Desktop.cmd。第一次可能要連網準備幾分鐘。看到啟動畫面後，選「離線模擬」。
 2. **按「開啟離線模擬」**　確認畫面寫著「合成行情 ／ 本機模擬」，按下方的啟動按鈕。這個模式不必輸入券商帳密。
 
 ![開啟離線模擬按鈕](../pages/assets/start-dark.png)

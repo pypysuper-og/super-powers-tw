@@ -38,6 +38,14 @@
     if (hash === location.hash) read()
     else location.hash = hash
   }
+  const windows = document.querySelector('.get-app')
+  const download = node('a', '下載 Windows 版（ZIP）')
+  if (windows) {
+    download.className = 'first-download'
+    download.href = windows.href
+    download.download = ''
+    byId('steps').append(download)
+  }
   for (let index = 0; index < 3; index++) {
     const button = node('button', '')
     const text = node('span', '')
@@ -103,6 +111,7 @@
     byId('position').textContent = '主題 ' + number(topic) + ' / ' + number(count - 1)
     byId('lessonTitle').textContent = lesson.title
     byId('lead').textContent = lesson.lead
+    download.hidden = lesson.key !== 'open' || step !== 0
     byId('tip').textContent = lesson.tip
     byId('cardHelp').hidden = !['rule','inbox','replay'].includes(lesson.key)
     buttons.forEach((btn, i) => {

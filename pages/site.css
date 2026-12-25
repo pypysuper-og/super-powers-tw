@@ -597,7 +597,9 @@ footer { background-color: var(--base); border-top: 1px solid var(--line); }
 @media (forced-colors: active) { .brandDetail { display: none; } }
 .foot { min-height: 126px; display: flex; align-items: center; gap: 2.5rem; }
 .foot .brand { font-size: .91rem; }
-.foot p { color: var(--muted); font-size: .875rem; }
+.foot p { color: var(--muted); font-size: .875rem; line-height: 1.85; }
+.foot p a { color: var(--link); white-space: nowrap; }
+.foot p a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .foot > a:last-child { margin-left: auto; }
 
 /* Screenshot viewer */

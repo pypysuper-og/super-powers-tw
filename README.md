@@ -1,51 +1,61 @@
 # Super Powers · feat. SuperPy
 
-**想怎麼看盤，就跟 AI 說。**
+**[下載 Windows 版（ZIP）](https://github.com/pypysuper-og/super-powers-tw/releases/latest/download/Super-Powers-Windows.zip)**　·　[專案介紹網站](https://pypysuper-og.github.io/super-powers-tw/)　·　[圖文快速上手](https://pypysuper-og.github.io/super-powers-tw/guide.html)　·　[版本說明](https://github.com/pypysuper-og/super-powers-tw/releases/latest)
 
-[三步開始](#三步開始)　·　[圖文快速上手](docs/quick-start.md)　·　[盤中提醒](#盤中提醒條件到了再回來看)　·　[讓 AI 幫忙](superpy-terminal/docs/agent.md)　·　[選擇使用模式](#選擇使用模式)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="pages/assets/cover-light.png">
+  <img src="pages/assets/cover-dark.png" alt="Super Powers｜想怎麼看盤，就跟 AI 說。工作區左邊放自選股，中間看布林通道與 RSI，右邊看產業熱力圖。" width="100%">
+</picture>
 
-左邊放自選股，中間看布林通道和 RSI，右邊一眼看出哪個產業在漲。用 **Super Powers**，你可以自己把台股看盤畫面排成這樣，也可以請自己的 AI Agent 幫你排。設好盤中提醒，股價到了、成交量達標了，工作台就會通知你。
+**Super Powers 是一套可以自己排版的 Windows 台股看盤工作台。** 點一下自選股，K 線、指標和五檔跟著換股。想等股價從高點回落？設一則盤中提醒，等通知跳出，再回頭看觸發前後的每一筆成交。
 
-**Windows x64**　·　**繁體中文**　·　**20 檔合成行情，免登入練習**
-
-![自選股、布林通道、RSI 與自選股產業熱力圖並排，使用虛構商品及合成行情](pages/assets/workspace-dark.png)
+用滑鼠就能開始，也可以請自己的 AI Agent 幫你排版、調指標、設定提醒。內建 **20 檔合成行情**，不用登入券商，也不用先接 AI。
 
 ## 三步開始
 
-1. 取得 `Super-Powers-Windows.zip`，或在 GitHub 選 **Code → Download ZIP**。將整份 ZIP 解壓縮到可寫入的本機資料夾。第一次開啟可能需要連網準備環境。
-2. 雙擊 **`Start-Desktop.cmd`**，選「離線模擬」，按「開啟離線模擬」。想先在瀏覽器練習，也可以雙擊 `Start-Browser.cmd`。
-3. 進入 **工作區 → 面板庫**，在「布林通道與 RSI」旁按 **＋**。點另一檔自選股，看看 K 線和指標怎麼一起切換。
+1. **[下載 Windows 版（ZIP）](https://github.com/pypysuper-og/super-powers-tw/releases/latest/download/Super-Powers-Windows.zip)**，將整份 ZIP 解壓縮到可寫入的本機資料夾。首次啟動可能需要連網準備幾分鐘。
+2. 雙擊 **`Start-Desktop.cmd`**，選「離線模擬」，按「開啟離線模擬」。想在瀏覽器練習，也可以雙擊 `Start-Browser.cmd`。
+3. 到 **工作區 → 面板庫**，按「布林通道與 RSI」旁的 **＋**。點另一檔自選股，看看 K 線和指標怎麼一起切換。
 
-不需要先接 AI，也不用輸入券商帳密。想看每一步按哪裡，請開啟 Windows 版附的 **圖文快速上手.html**，或直接看[圖文說明](docs/quick-start.md)。
+[跟著圖解操作](https://pypysuper-og.github.io/super-powers-tw/guide.html#open)　·　[先在網頁體驗 AI 排版](https://pypysuper-og.github.io/super-powers-tw/#agent)　·　[閱讀 GitHub 版教學](docs/quick-start.md)
 
 ## 把常看的圖排在一起
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="pages/assets/workspace-light.png">
+  <img src="pages/assets/workspace-dark.png" alt="合成行情示範。自選股、K 線、成交量、RSI 與自選股產業熱力圖並排。" width="100%">
+</picture>
+
 | 你想做的事 | 在工作台這樣做 |
 | --- | --- |
-| 同時比較兩組布林通道 | 在 K 線按右鍵，再加一組。期數、倍數和顏色可以分開調，也能只隱藏其中一組。 |
-| 找出自選股裡的強勢產業 | 加入「自選股產業熱力圖」，點色塊查看成分。統計只涵蓋這組自選股。 |
+| [比較兩組布林通道](https://pypysuper-og.github.io/super-powers-tw/guide.html#indicators) | 在 K 線按右鍵，按「＋ 布林通道」。兩組可以分開調整期數、倍數和線色，也能只隱藏或移除其中一組。 |
+| [找出自選股裡的強勢產業](https://pypysuper-og.github.io/super-powers-tw/guide.html#sectors) | 加入「自選股產業熱力圖」。點色塊展開成分，再點個股切換連動圖表。統計只涵蓋這組自選股。 |
+| [存下常用版面](https://pypysuper-og.github.io/super-powers-tw/guide.html#panels) | 點右上角的版面名稱，在「我的版面」輸入名稱，按「儲存目前版面」。下次載入會顯示這個名稱，面板也會隨視窗大小調整。 |
 
 ## 盤中提醒，條件到了再回來看
 
 > 「這檔股票到 100 元後，從高點回落 2 元就通知我。」
 
-在工作台點 **Steamer**，就能設定盤中提醒。一張「條件卡」就是一檔股票的一條提醒規則。選「高點回落金額」，填入啟動價 100 元、回落金額 2 元，按「儲存並啟用」。
+打開 **Steamer（盤中提醒）**，選一檔股票，新增「高點回落金額」條件卡。填入啟動價 100 元、回落金額 2 元，按「儲存並啟用」。工作台開著時就會監控這檔股票。
 
-假設最高成交到 105 元，提醒門檻就是 103 元。成交價從 104 元直接跳到 102 元，**102 元這筆就會觸發通知**。點開通知查看原因，讀完可以封存。啟用前勾選錄製，還能逐筆回放。
+假設股價最高到 105 元，提醒門檻就是 103 元。如果成交價從 104 元直接跳到 102 元，**102 元這筆就會觸發通知**。點開通知看原因，讀完可以封存。設定單次提醒時勾選錄製，還能用「盤中時光機」逐筆核對成交和五檔。
 
-**盤中提醒不會下單，也不必另外安裝 Steamer。** [查看六種條件卡](docs/quick-start.md#盤中提醒的六種條件卡) · [跟著圖解設定](docs/quick-start.md#05-設定提醒)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="pages/assets/replay-light.png">
+  <img src="pages/assets/replay-dark.png" alt="盤中時光機的合成行情範例，可核對高點、回落門檻和觸發成交。" width="100%">
+</picture>
 
-![盤中時光機逐筆核對高點、回落門檻和觸發成交](pages/assets/replay-dark.png)
+**Steamer 只發通知，不會下單，也不用另外安裝。** [設定第一則提醒](https://pypysuper-og.github.io/super-powers-tw/guide.html#rule)　·　[查看與封存](https://pypysuper-og.github.io/super-powers-tw/guide.html#inbox)　·　[逐筆回放](https://pypysuper-og.github.io/super-powers-tw/guide.html#replay)
 
 ## 試著這樣交代 AI
 
 > 幫我在目前的 K 線保留原來的布林通道，再加一組 10 期、1.5 倍的，用金色。下面保留 RSI，其他圖不要動。
 
-在要調整的視窗按 **AI MCP → 調整指標**，改寫需求，再按「複製提示詞」，貼給同機能執行本機工具的 Agent。預設由你看過差異再套用，也可只授權這次直接調整一張圖。
+在要調整的視窗按 **AI MCP → 調整指標**，改寫需求，再按「複製提示詞」，貼給同一台電腦上能執行本機工具的 Agent。預設由你看過差異再套用，也可以授權它這次直接調整一張圖。
 
-先讓 Agent 核對資料。例如你想看全市場，但目前只有自選股報價，Agent 應先說明缺少哪些資料，讓你決定是否改看自選股。
+先請 Agent 核對資料。舉例來說，如果你想看全市場，但目前只有自選股報價，Agent 應先說明缺少哪些資料，讓你決定是否改看自選股。
 
-開新面板、調整指標、設定提醒分別授權。**工作台的 MCP 沒有下單工具。** [查看連線、授權和回放說明](superpy-terminal/docs/agent.md)
+開新面板、調整指標、設定提醒分別授權。**工作台的 MCP 沒有下單工具。** [跟著圖解操作](https://pypysuper-og.github.io/super-powers-tw/guide.html#ai)　·　[連線與授權說明](superpy-terminal/docs/agent.md)
 
 ## 選擇使用模式
 
@@ -62,6 +72,10 @@
 - Windows 包含啟動工具與原始碼，請保留完整目錄。桌面版會檢查 Python 3.13、SuperPy、.NET 8 和 WebView2。若裝置原則阻擋啟動，請保留原則並向管理員確認。
 - 訊號與設定保存在本機。重新開啟後，請到「Steamer → 已存規則」重新啟用。請分享原始 ZIP，避免連同使用紀錄一起傳出。
 - 取得完整專案後，可直接用瀏覽器開啟 `pages/index.html` 體驗互動範例，或開啟 `pages/guide.html` 按圖操作。
+
+## 授權
+
+Super Powers 的專案程式碼採用 [MIT License](LICENSE)，© 2026 pypysuper-og。隨附的 [Steamer 元件](steamer-card-engine/LICENSE) 和 [網站字型](pages/assets/OFL.txt) 各依其授權條款使用。
 
 ## 開源致謝
 

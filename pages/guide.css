@@ -31,6 +31,8 @@
 .walk h2 { font-weight:800; font-size:clamp(1.53rem,2.21vw,2.23rem); letter-spacing:-.026em; }
 #lead { margin:15px 0 22px; color:var(--soft); font-size:clamp(.95rem,1.12vw,1.12rem); max-width:30em; line-height:1.72; }
 #steps { border-top:1px solid var(--line); }
+.first-download:not([hidden]) { display:block; padding:.65em .75em; font-weight:700; color:var(--link); text-decoration:underline; text-underline-offset:.23em; }
+.first-download:hover { background:var(--panel); }
 #steps button { width:100%; text-align:left; display:grid; grid-template-columns:1.75rem 1fr; gap:13px; align-items:baseline; padding:15px 12px; border-bottom:1px solid var(--line); }
 #steps button:hover { background:var(--panel); }
 #steps i { display:flex; align-items:center; justify-content:center; width:1.6rem; height:1.6rem; border-radius:50%; border:1px solid var(--border); color:var(--muted); font:600 .9rem/1 Consolas,monospace; }

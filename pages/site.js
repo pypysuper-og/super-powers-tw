@@ -39,7 +39,7 @@ const screens = {
     lines: [$('#message h1 span').textContent, $('#message h1 strong').textContent],
     body: $('#message p').innerText,
     alt: $('.display').alt,
-    actions: [['體驗 AI 排版', '#agent'], ['Windows 版', '#start']],
+    actions: [['體驗 AI 排版', '#agent'], [$('[data-hero-windows] span').textContent, $('[data-hero-windows]').getAttribute('href')]],
     destination: '#charts',
     prompt: $('.request-strip span').textContent,
     tip: '色塊面積代表檔數，顏色代表該產業的平均漲跌幅。點色塊展開成分，統計範圍只限這組自選股。',
@@ -135,6 +135,7 @@ function selectScene(item) {
     const [label, href, task] = content.actions[i]
     link.querySelector('span').textContent = label
     link.href = href
+    link.toggleAttribute('download', key === 'workspace' && link.hasAttribute('data-hero-windows'))
     link.dataset.task = task || ''
   })
   const request = $('.request-strip')
