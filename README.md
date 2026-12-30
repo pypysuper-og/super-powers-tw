@@ -7,9 +7,11 @@
   <img src="pages/assets/cover-dark.png" alt="Super Powers｜想怎麼看盤，就跟 AI 說。工作區左邊放自選股，中間看布林通道與 RSI，右邊看產業熱力圖。" width="100%">
 </picture>
 
-**Super Powers 是一套可以自己排版的 Windows 台股看盤工作台。** 點一下自選股，K 線、指標和五檔跟著換股。想等股價從高點回落？設一則盤中提醒，等通知跳出，再回頭看觸發前後的每一筆成交。
+**Super Powers 是可以用 AI 自訂版面的 Windows 台股看盤工作台。** 點一下自選股，K 線、技術指標和五檔同步換股。想等股價從高點回落？設一則盤中提醒，收到通知後用「盤中時光機」回放觸發前後的逐筆成交。
 
-你可以用滑鼠排版、調指標和設定提醒，也能請自己的 AI Agent 幫忙。行情可以來自 SuperPy，或使用內建的 **20 檔合成行情**。
+你可以用滑鼠排版，也能請自己的 AI 助手調整圖表。工作台可連接凱基 SuperPy 行情，或使用內建的 **20 檔合成行情**。
+
+[試試 AI 排版](https://pypysuper-og.github.io/super-powers-tw/#agent)　·　[設定高點回落提醒](https://pypysuper-og.github.io/super-powers-tw/guide.html#rule)　·　[回放觸發前後的成交](https://pypysuper-og.github.io/super-powers-tw/guide.html#replay)
 
 ## 三步開始
 
@@ -45,7 +47,7 @@
   <img src="pages/assets/replay-dark.png" alt="盤中時光機的合成行情範例，可核對高點、回落門檻和觸發成交。" width="100%">
 </picture>
 
-**Steamer 只發通知，不會下單，也不用另外安裝。** [設定第一則提醒](https://pypysuper-og.github.io/super-powers-tw/guide.html#rule)　·　[查看與封存](https://pypysuper-og.github.io/super-powers-tw/guide.html#inbox)　·　[逐筆回放](https://pypysuper-og.github.io/super-powers-tw/guide.html#replay)
+**提醒觸發後會自動賣出嗎？** 不會。Steamer 是內建的盤中提醒工具，不會送出委託。「高點回落金額」等單次提醒可勾選錄製。「到價重複提醒」（C23）只會留下通知，無法回放。[查看與封存通知](https://pypysuper-og.github.io/super-powers-tw/guide.html#inbox)
 
 ## 試著這樣交代 AI
 
@@ -56,6 +58,8 @@
 先請 Agent 核對資料。舉例來說，如果你想看全市場，但目前只有自選股報價，Agent 應先說明缺少哪些資料，讓你決定是否改看自選股。
 
 開新面板、調整指標、設定提醒分別授權。**工作台的 MCP 沒有下單工具。** [跟著圖解操作](https://pypysuper-og.github.io/super-powers-tw/guide.html#ai)　·　[連線與授權說明](superpy-terminal/docs/agent.md)
+
+想讓 AI 整理看盤畫面，用工作台內建的 MCP 即可。若想在 Codex 對話中跨帳戶查持股，可另看 [SuperPy MCP Lab 的庫存查詢範例](https://github.com/pypysuper-og/superpy-mcp-lab#readme)。兩個專案的工具與權限分開設定。
 
 ## 選擇使用模式
 
